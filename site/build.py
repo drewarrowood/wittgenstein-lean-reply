@@ -8,9 +8,28 @@ import re
 from pathlib import Path
 
 import markdown
+import html as html_lib
+
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import TextLexer, get_lexer_by_name
+from pygments.style import Style
+from pygments.token import (
+    Comment,
+    Error,
+    Generic,
+    Keyword,
+    Literal,
+    Name,
+    Number,
+    Operator,
+    Other,
+    Punctuation,
+    String,
+    Text,
+    Token,
+    Whitespace,
+)
 from pygments.util import ClassNotFound
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,7 +65,171 @@ MD = markdown.Markdown(
     output_format="html5",
 )
 
-FORMATTER = HtmlFormatter(cssclass="highlight", wrapcode=True, nowrap=False)
+# Example highlighting uses only these four text colours, plus bold.
+INK_BLACK = "#000000"
+INK_GREEN = "#008000"
+INK_RED = "#CC0000"
+INK_BLUE = "#0000CC"
+CODE_BG = "#ffffff"
+CODE_INLINE_BG = "#f6f6f6"
+
+# Lean identifiers the lexer classes as Name, recolored after highlighting.
+TYPE_NAMES = {
+    "Bool",
+    "Cat",
+    "Decidable",
+    "Empty",
+    "EuclideanGeometry",
+    "EuclideanSpace",
+    "False",
+    "Fin",
+    "Formula",
+    "Grp",
+    "Int",
+    "KModel",
+    "List",
+    "MForm",
+    "Model",
+    "Nat",
+    "Option",
+    "Prime",
+    "Prop",
+    "Rat",
+    "Real",
+    "Sort",
+    "String",
+    "True",
+    "Type",
+    "Unit",
+    "ValidAr",
+    "ZMod",
+    "ℕ",
+    "ℤ",
+    "ℚ",
+    "ℝ",
+}
+TACTIC_NAMES = {
+    "apply",
+    "by_cases",
+    "by_contra",
+    "cases",
+    "check",
+    "constructor",
+    "decide",
+    "exact",
+    "ext",
+    "have",
+    "induction",
+    "intro",
+    "left",
+    "linarith",
+    "norm_num",
+    "omega",
+    "refine",
+    "rfl",
+    "ring",
+    "rintro",
+    "rw",
+    "set",
+    "show",
+    "simp",
+    "suffices",
+}
+ERROR_NAMES = {"sorry", "admit"}
+ERROR_COMMENT_RE = re.compile(r"error|unsolved goals|sorry", re.I)
+
+
+class FourColorStyle(Style):
+    """Black, green, red and blue only; bold for emphasis; no italics."""
+
+    name = "fourcolor"
+    background_color = CODE_BG
+    highlight_color = "#f5f5f5"
+    line_number_color = INK_BLACK
+    line_number_background_color = CODE_BG
+    styles = {
+        Token: INK_BLACK,
+        Text: INK_BLACK,
+        Whitespace: INK_BLACK,
+        Error: INK_RED,
+        Other: INK_BLACK,
+        Comment: INK_GREEN,
+        Keyword: f"bold {INK_BLUE}",
+        Keyword.Type: f"noinherit {INK_BLUE}",
+        Operator: f"bold {INK_BLACK}",
+        Operator.Word: f"bold {INK_BLUE}",
+        Punctuation: f"bold {INK_BLACK}",
+        Name: INK_BLACK,
+        Name.Builtin: INK_BLUE,
+        Name.Builtin.Pseudo: f"bold {INK_BLACK}",  # Lean's +, =, ∀, etc.
+        Name.Class: INK_BLUE,
+        Name.Constant: INK_BLUE,
+        Name.Decorator: INK_BLUE,
+        Name.Exception: INK_RED,
+        Name.Namespace: INK_BLUE,
+        Name.Tag: f"bold {INK_BLUE}",
+        Literal: INK_GREEN,
+        String: INK_GREEN,
+        Number: INK_GREEN,
+        Generic: INK_BLACK,
+        Generic.Deleted: INK_RED,
+        Generic.Emph: f"bold {INK_BLACK}",
+        Generic.EmphStrong: f"bold {INK_BLACK}",
+        Generic.Error: INK_RED,
+        Generic.Heading: f"bold {INK_BLUE}",
+        Generic.Inserted: INK_GREEN,
+        Generic.Output: INK_BLACK,
+        Generic.Prompt: f"bold {INK_BLACK}",
+        Generic.Strong: f"bold {INK_BLACK}",
+        Generic.Subheading: f"bold {INK_BLUE}",
+        Generic.Traceback: INK_RED,
+    }
+
+
+FORMATTER = HtmlFormatter(
+    cssclass="highlight",
+    wrapcode=True,
+    nowrap=False,
+    style=FourColorStyle,
+)
+
+
+def colorize_names(html: str) -> str:
+    """Recolor Lean names the lexer does not distinguish (types, tactics, sorry)."""
+
+    def repl(m: re.Match[str]) -> str:
+        raw = m.group(1)
+        text = html_lib.unescape(raw)
+        if text in ERROR_NAMES:
+            return f'<span class="n err-tok">{raw}</span>'
+        if text in TYPE_NAMES:
+            return f'<span class="n typ-tok">{raw}</span>'
+        if text in TACTIC_NAMES:
+            return f'<span class="n tac-tok">{raw}</span>'
+        return m.group(0)
+
+    html = re.sub(r'<span class="n">([^<]*)</span>', repl, html)
+
+    def comment_repl(m: re.Match[str]) -> str:
+        cls, raw = m.group(1), m.group(2)
+        if ERROR_COMMENT_RE.search(html_lib.unescape(raw)):
+            return f'<span class="{cls} err-tok">{raw}</span>'
+        return m.group(0)
+
+    return re.sub(r'<span class="(c|c1|cm|ch|cpf|cs|cp)">([^<]*)</span>', comment_repl, html)
+
+
+def colorize_inline_code(html: str) -> str:
+    """Inline code stays black except error words such as sorry."""
+
+    def repl(m: re.Match[str]) -> str:
+        inner = m.group(1)
+        text = html_lib.unescape(re.sub(r"<[^>]+>", "", inner)).strip()
+        if text in ERROR_NAMES:
+            return f'<code class="err-tok">{inner}</code>'
+        return m.group(0)
+
+    return re.sub(r"<code>(.*?)</code>", repl, html, flags=re.S)
 
 LECTURES = [
     {
@@ -193,7 +376,7 @@ def render_code(lang: str, code: str) -> str:
     if code.startswith("\n"):
         code = code[1:]
     code = code.rstrip("\n") + "\n"
-    html = highlight(code, lexer_for(lang), FORMATTER)
+    html = colorize_names(highlight(code, lexer_for(lang), FORMATTER))
     classes = ["code-block"]
     label = None
     if lang == "lean-fails":
@@ -208,7 +391,7 @@ def render_code(lang: str, code: str) -> str:
 
 def render_markdown(text: str) -> str:
     MD.reset()
-    return MD.convert(text)
+    return colorize_inline_code(MD.convert(text))
 
 
 def md_to_html(text: str) -> str:
@@ -411,7 +594,10 @@ def main() -> None:
         shutil.rmtree(DOCS)
     ASSETS.mkdir(parents=True)
     shutil.copyfile(STYLE_SRC, ASSETS / "style.css")
-    (ASSETS / "pygments.css").write_text(FORMATTER.get_style_defs(".highlight"), encoding="utf-8")
+    pygments_css = FORMATTER.get_style_defs(".highlight")
+    # Pygments still emits a yellow special-linenos background; keep it neutral.
+    pygments_css = pygments_css.replace("#ffffc0", "#f5f5f5").replace("#ffffcc", "#f5f5f5")
+    (ASSETS / "pygments.css").write_text(pygments_css, encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     (DOCS / "index.html").write_text(build_index(lectures), encoding="utf-8")
     (DOCS / "404.html").write_text(build_404(), encoding="utf-8")
