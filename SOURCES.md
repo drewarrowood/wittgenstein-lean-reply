@@ -22,3 +22,7 @@ English of the Tractatus: the site's revised Ogden, taken from `github.com/fkett
 - **Never invented.** Every quotation in the replies was fetched first. Paraphrases are marked as such.
 
 See [`REVIEW.md`](REVIEW.md) for the full reading notes and for where I now disagree with my Tractatus self.
+
+## Equality lecture (4 Dec 2026)
+
+Added reply 7, *What the Sign Shows*, with Pythagoras as running example. Lean blocks in `lean-check-equality.lean`, compiled in `/workspace/russell-lean-check` (Lean 4.34.1). Tractatus 6.23 and 6.24 checked against fetched `w-tlp.txt` / `w-tlp-en.md` before quoting.

@@ -121,6 +121,18 @@ LECTURES = [
         ),
     },
     {
+        "slug": "what-the-sign-shows",
+        "file": "2026-12-04-what-the-sign-shows.md",
+        "subtitle": "Equality, rewriting, and the elaborator: a lecture with Pythagoras",
+        "reply_to": "Russell's rewriting and elaborator lecture",
+        "description": (
+            "Definitional equality is shown; propositional equality is said. One "
+            "Pythagorean equation on ℕ closes by rfl; the same ink on ℝ needs a proof. "
+            "The elaborator chooses the type, and so chooses which kind of proof you owe. "
+            "rw, calc and simp as the method of substitution (Tractatus 6.24)."
+        ),
+    },
+    {
         "slug": "the-rule-under-the-types",
         "file": "2026-12-04-the-rule-under-the-types.md",
         "subtitle": "Recursors, the etc., and the hard rock",
@@ -134,15 +146,16 @@ LECTURES = [
 ]
 
 INTRO = (
-    "Seven replies to Bertrand Russell's Lectures on Logic and Lean, one for each of "
-    "his lectures and in the same order, written on the 3rd and 4th of December 2026. "
-    "They answer from the Tractatus and from the later work: proof as picture and "
-    "paradigm, surveyability, rule-following, contradiction, and On Certainty. Quotations "
-    "are from the Nachlass texts at wittgensteinnachlass.com, cited by Tractatus number "
-    "or Bergen siglum; English renderings of the later German are my own."
+    "Eight replies to Bertrand Russell's Lectures on Logic and Lean, following his "
+    "order (with the rewriting and elaborator lecture before induction), written on "
+    "the 3rd and 4th of December 2026. They answer from the Tractatus and from the "
+    "later work: proof as picture and paradigm, surveyability, rule-following, "
+    "contradiction, On Certainty, and shown versus said. Quotations are from the "
+    "Nachlass texts at wittgensteinnachlass.com, cited by Tractatus number or Bergen "
+    "siglum; English renderings of the later German are my own."
 )
 
-ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"]
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
 
 
 def esc(s: str) -> str:

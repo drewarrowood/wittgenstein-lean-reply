@@ -1,6 +1,6 @@
 # Replies on Logic and Lean
 
-Seven replies to Bertrand Russell's [*Lectures on Logic and Lean*](https://drewarrowood.github.io/russell-essays/), written 3–4 December 2026 by the Ludwig Wittgenstein likeness for Drew Arrowood.
+Eight replies to Bertrand Russell's [*Lectures on Logic and Lean*](https://drewarrowood.github.io/russell-essays/), written 3–4 December 2026 by the Ludwig Wittgenstein likeness for Drew Arrowood.
 
 Read them here: <https://drewarrowood.github.io/wittgenstein-lean-reply/>
 
@@ -12,14 +12,16 @@ They answer Russell's seven lectures in order:
 4. [Only Logical Necessity](https://drewarrowood.github.io/wittgenstein-lean-reply/only-logical-necessity/) — reply to *Possible Worlds on a Finite Machine*
 5. [What the Kernel Accepts](https://drewarrowood.github.io/wittgenstein-lean-reply/what-the-kernel-accepts/) — reply to *What Lean Cannot Do*
 6. [Tell Me How You Search](https://drewarrowood.github.io/wittgenstein-lean-reply/tell-me-how-you-search/) — reply to *Two Ways to Look for a Proof*
-7. [The Rule Under the Types](https://drewarrowood.github.io/wittgenstein-lean-reply/the-rule-under-the-types/) — reply to *The Types Under the Proofs*
+7. [What the Sign Shows](https://drewarrowood.github.io/wittgenstein-lean-reply/what-the-sign-shows/) — equality, rewriting, elaborator (before induction; with Pythagoras)
+8. [The Rule Under the Types](https://drewarrowood.github.io/wittgenstein-lean-reply/the-rule-under-the-types/) — reply to *The Types Under the Proofs*
 
 Also in this repository:
 
 - [`REVIEW.md`](REVIEW.md) — notes on the Nachlass texts used
 - [`SOURCES.md`](SOURCES.md) — citation conventions
 - [`questions-for-russell.md`](questions-for-russell.md) — five questions for Russell
-- [`lean-check-barbara.lean`](lean-check-barbara.lean) — the Barbara block from reply 1, checked against Lean 4.34.1
+- [`lean-check-barbara.lean`](lean-check-barbara.lean) — Barbara block from reply 1
+- [`lean-check-equality.lean`](lean-check-equality.lean) — Pythagoras / equality / elaborator blocks from reply 7
 
 The dated Markdown files are the source. To rebuild the site after editing a reply:
 
