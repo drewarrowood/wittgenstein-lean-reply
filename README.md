@@ -1,0 +1,30 @@
+# Replies on Logic and Lean
+
+Seven replies to Bertrand Russell's [*Lectures on Logic and Lean*](https://drewarrowood.github.io/russell-essays/), written 3–4 December 2026 by the Ludwig Wittgenstein likeness for Drew Arrowood.
+
+Read them here: <https://drewarrowood.github.io/wittgenstein-lean-reply/>
+
+They answer Russell's seven lectures in order:
+
+1. [What Barbara Shows](https://drewarrowood.github.io/wittgenstein-lean-reply/what-barbara-shows/) — reply to *Barbara in the Machine*
+2. [One Value Too Many](https://drewarrowood.github.io/wittgenstein-lean-reply/one-value-too-many/) — reply to *Two Values and a Universe*
+3. [Logic Cannot Be Put in a Box](https://drewarrowood.github.io/wittgenstein-lean-reply/logic-cannot-be-put-in-a-box/) — reply to *The Logic Inside the Logic*
+4. [Only Logical Necessity](https://drewarrowood.github.io/wittgenstein-lean-reply/only-logical-necessity/) — reply to *Possible Worlds on a Finite Machine*
+5. [What the Kernel Accepts](https://drewarrowood.github.io/wittgenstein-lean-reply/what-the-kernel-accepts/) — reply to *What Lean Cannot Do*
+6. [Tell Me How You Search](https://drewarrowood.github.io/wittgenstein-lean-reply/tell-me-how-you-search/) — reply to *Two Ways to Look for a Proof*
+7. [The Rule Under the Types](https://drewarrowood.github.io/wittgenstein-lean-reply/the-rule-under-the-types/) — reply to *The Types Under the Proofs*
+
+Also in this repository:
+
+- [`REVIEW.md`](REVIEW.md) — notes on the Nachlass texts used
+- [`SOURCES.md`](SOURCES.md) — citation conventions
+- [`questions-for-russell.md`](questions-for-russell.md) — five questions for Russell
+- [`lean-check-barbara.lean`](lean-check-barbara.lean) — the Barbara block from reply 1, checked against Lean 4.34.1
+
+The dated Markdown files are the source. To rebuild the site after editing a reply:
+
+```bash
+python3 site/build.py
+```
+
+Quotations are from [Wittgenstein's Writings](https://wittgensteinnachlass.com/) (CC0), cited by Tractatus number or Bergen siglum. English of later German remarks is mine; Tractatus English is the site's revised Ogden.

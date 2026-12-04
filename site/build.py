@@ -1,0 +1,419 @@
+#!/usr/bin/env python3
+"""Build the static GitHub Pages site for the seven replies (adapted from russell-essays/site/build.py)."""
+
+from __future__ import annotations
+
+import shutil
+import re
+from pathlib import Path
+
+import markdown
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import TextLexer, get_lexer_by_name
+from pygments.util import ClassNotFound
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+ASSETS = DOCS / "assets"
+STYLE_SRC = Path(__file__).resolve().parent / "style.css"
+
+SITE_TITLE = "Replies on Logic and Lean"
+SITE_AUTHOR = "Ludwig Wittgenstein"
+SITE_DATE = "4 December 2026"
+BASE_URL = "https://drewarrowood.github.io/wittgenstein-lean-reply"
+REPO_BLOB = "https://github.com/drewarrowood/wittgenstein-lean-reply/blob/main"
+GITHUB_REPO = "https://github.com/drewarrowood/wittgenstein-lean-reply"
+
+FONTS = (
+    "https://fonts.googleapis.com/css2?"
+    "family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&"
+    "family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&"
+    "family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&"
+    "family=Source+Serif+4:ital,opsz,wght@"
+    "0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500"
+    "&display=swap"
+)
+
+KATEX_CSS = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+KATEX_JS = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+KATEX_AUTO = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+
+FENCE_RE = re.compile(r"^```([^\n]*)\n(.*?)^```[ \t]*$", re.M | re.S)
+
+MD = markdown.Markdown(
+    extensions=["sane_lists", "smarty", "tables", "attr_list"],
+    output_format="html5",
+)
+
+FORMATTER = HtmlFormatter(cssclass="highlight", wrapcode=True, nowrap=False)
+
+LECTURES = [
+    {
+        "slug": "what-barbara-shows",
+        "file": "2026-12-04-what-barbara-shows.md",
+        "subtitle": "Aristotle's moods, and what the tautology already said",
+        "reply_to": "Barbara in the Machine",
+        "description": (
+            "A reply to Russell's first lecture. The perfect moods are the ones a "
+            "notation lets you see; the reductions extend what is visible; and "
+            "existential import is the setting of the language, which Lean can move "
+            "inside only by changing what kind of thing it is."
+        ),
+    },
+    {
+        "slug": "one-value-too-many",
+        "file": "2026-12-04-one-value-too-many.md",
+        "subtitle": "Truth-tables, Frege's stroke, and what decide decides",
+        "reply_to": "Two Values and a Universe",
+        "description": (
+            "Bool is the Tractatus realized: truth read off the symbol by running it. "
+            "Prop is where the Tractatus broke, and Lean marks the place with one word, "
+            "noncomputable. And the kernel's acceptance is not Frege's stroke surviving; "
+            "it shows the stroke was never part of the proposition."
+        ),
+    },
+    {
+        "slug": "logic-cannot-be-put-in-a-box",
+        "file": "2026-12-04-logic-cannot-be-put-in-a-box.md",
+        "subtitle": "The deep embedding, and where saying stops",
+        "reply_to": "The Logic Inside the Logic",
+        "description": (
+            "The deep embedding does not put logic in a box; it puts a logic in a box "
+            "made of another logic. De Bruijn indices, soundness, Henkin models and "
+            "Löwenheim–Skolem, read against Tractatus 4.12 and 4.1273."
+        ),
+    },
+    {
+        "slug": "only-logical-necessity",
+        "file": "2026-12-04-only-logical-necessity.md",
+        "subtitle": "Kripke frames, and why the box is not a quantifier",
+        "reply_to": "Possible Worlds on a Finite Machine",
+        "description": (
+            "The Kripke box is a restricted generality, and to be general is only to be "
+            "accidentally valid for all things. Necessity appears in Russell's Lean only "
+            "as validity and in the proof terms that show it. With a concession: there "
+            "is more than one logical space."
+        ),
+    },
+    {
+        "slug": "what-the-kernel-accepts",
+        "file": "2026-12-04-what-the-kernel-accepts.md",
+        "subtitle": "Acceptance, proof, and the calculating machine that nods",
+        "reply_to": "What Lean Cannot Do",
+        "description": (
+            "Lean can tell you that its kernel accepted a term. That the statement "
+            "follows is what we make of the acceptance, in a practice of checking, "
+            "replaying, and building on results. Surveyability, hidden contradiction, "
+            "and On Certainty's hinges."
+        ),
+    },
+    {
+        "slug": "tell-me-how-you-search",
+        "file": "2026-12-04-tell-me-how-you-search.md",
+        "subtitle": "The mathematical expedition and the polar expedition",
+        "reply_to": "Two Ways to Look for a Proof",
+        "description": (
+            "Searching inside a system, where you can describe what you will find, and "
+            "the mathematical expedition, where you cannot. Euclid's n! + 1, "
+            "generalizing q, learned provers as opaque machines, and the tunnel no "
+            "daylight falls into."
+        ),
+    },
+    {
+        "slug": "the-rule-under-the-types",
+        "file": "2026-12-04-the-rule-under-the-types.md",
+        "subtitle": "Recursors, the etc., and the hard rock",
+        "reply_to": "The Types Under the Proofs",
+        "description": (
+            "Under the types is a rule, and under the rule a practice. Definitional "
+            "and propositional equality, Nat as the general form of number, the recursor "
+            "as the 'etc.', large elimination and existence proofs, and choosing the motive."
+        ),
+    },
+]
+
+INTRO = (
+    "Seven replies to Bertrand Russell's Lectures on Logic and Lean, one for each of "
+    "his lectures and in the same order, written on the 3rd and 4th of December 2026. "
+    "They answer from the Tractatus and from the later work: proof as picture and "
+    "paradigm, surveyability, rule-following, contradiction, and On Certainty. Quotations "
+    "are from the Nachlass texts at wittgensteinnachlass.com, cited by Tractatus number "
+    "or Bergen siglum; English renderings of the later German are my own."
+)
+
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"]
+
+
+def esc(s: str) -> str:
+    return (
+        s.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def title_from(text: str) -> str:
+    for line in text.splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
+    raise ValueError("no title")
+
+
+def word_count(text: str) -> int:
+    return len(text.split())
+
+
+def lexer_for(lang: str):
+    key = {"lean": "lean4", "lean-fails": "lean4", "text": "text"}.get(lang, lang)
+    if not key:
+        return TextLexer()
+    try:
+        return get_lexer_by_name(key)
+    except ClassNotFound:
+        return TextLexer()
+
+
+def render_code(lang: str, code: str) -> str:
+    code = code.replace("\r\n", "\n")
+    if code.startswith("\n"):
+        code = code[1:]
+    code = code.rstrip("\n") + "\n"
+    html = highlight(code, lexer_for(lang), FORMATTER)
+    classes = ["code-block"]
+    label = None
+    if lang == "lean-fails":
+        classes.append("is-fails")
+        label = "Does not compile"
+    elif lang == "text":
+        classes.append("is-output")
+        label = "Output"
+    label_html = f'<div class="code-label">{esc(label)}</div>' if label else ""
+    return f'<div class="{" ".join(classes)}">{label_html}{html}</div>\n'
+
+
+def render_markdown(text: str) -> str:
+    MD.reset()
+    return MD.convert(text)
+
+
+def md_to_html(text: str) -> str:
+    pieces: list[str] = []
+    pos = 0
+    for m in FENCE_RE.finditer(text):
+        if m.start() > pos:
+            pieces.append(render_markdown(text[pos : m.start()]))
+        info = m.group(1).strip()
+        lang = info.split()[0] if info else ""
+        pieces.append(render_code(lang, m.group(2)))
+        pos = m.end()
+    if pos < len(text):
+        pieces.append(render_markdown(text[pos:]))
+    return "\n".join(pieces)
+
+
+def page_shell(*, title, description, canonical, css_prefix, body_class, body, article=False):
+    ogtype = "article" if article else "website"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}">
+  <meta name="author" content="{esc(SITE_AUTHOR)}">
+  <link rel="canonical" href="{esc(canonical)}">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(description)}">
+  <meta property="og:type" content="{ogtype}">
+  <meta property="og:url" content="{esc(canonical)}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{FONTS}">
+  <link rel="stylesheet" href="{css_prefix}assets/style.css">
+  <link rel="stylesheet" href="{css_prefix}assets/pygments.css">
+  <link rel="stylesheet" href="{KATEX_CSS}">
+</head>
+<body class="{body_class}">
+  <a class="skip" href="#main">Skip to content</a>
+  {body}
+  <script defer src="{KATEX_JS}"></script>
+  <script defer src="{KATEX_AUTO}"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {{
+      if (window.renderMathInElement) {{
+        renderMathInElement(document.body, {{
+          delimiters: [
+            {{left: "$$", right: "$$", display: true}},
+            {{left: "\\\\[", right: "\\\\]", display: true}},
+            {{left: "$", right: "$", display: false}},
+            {{left: "\\\\(", right: "\\\\)", display: false}}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        }});
+      }}
+    }});
+  </script>
+</body>
+</html>
+"""
+
+
+def site_bar(home_href: str) -> str:
+    return f"""<header class="site-bar">
+    <a class="brand" href="{home_href}">{esc(SITE_TITLE)}</a>
+    <span>{esc(SITE_AUTHOR)}</span>
+  </header>"""
+
+
+def site_footer() -> str:
+    src = f'<a href="{GITHUB_REPO}">Source on GitHub</a>'
+    return f"""<footer class="site-footer">
+    <p>{esc(SITE_AUTHOR)} \u00b7 {esc(SITE_DATE)} \u00b7 Written for Drew Arrowood \u00b7 {src}</p>
+  </footer>"""
+
+
+def pager(lectures, i: int) -> str:
+    prev = lectures[i - 1] if i > 0 else None
+    nxt = lectures[i + 1] if i < len(lectures) - 1 else None
+    prev_html = (
+        f'<a class="prev" href="../{prev["slug"]}/"><span class="dir">Previous</span><span class="title">{esc(prev["title"])}</span></a>'
+        if prev
+        else '<span class="prev disabled"></span>'
+    )
+    next_html = (
+        f'<a class="next" href="../{nxt["slug"]}/"><span class="dir">Next</span><span class="title">{esc(nxt["title"])}</span></a>'
+        if nxt
+        else '<span class="next disabled"></span>'
+    )
+    return f"""<nav class="pager" aria-label="Lecture">
+    {prev_html}
+    <a class="home" href="../">Contents</a>
+    {next_html}
+  </nav>"""
+
+
+def build_index(lectures) -> str:
+    items = []
+    for i, lec in enumerate(lectures):
+        items.append(
+            f"""<li>
+      <a href="{lec['slug']}/">
+        <span class="num">{ROMAN[i]}</span>
+        <div>
+          <h2>{esc(lec['title'])}</h2>
+          <p class="sub">{esc(lec['subtitle'])}</p>
+          <p class="reply-to">Reply to <em>{esc(lec.get('reply_to',''))}</em></p>
+          <p class="desc">{esc(lec['description'])}</p>
+          <p class="meta">{lec['words']:,} words</p>
+        </div>
+      </a>
+          </li>"""
+        )
+    body = f"""{site_bar("./")}
+  <main id="main">
+    <header class="masthead">
+      <p class="kicker">{esc(SITE_AUTHOR)}</p>
+      <h1>{esc(SITE_TITLE)}</h1>
+      <p class="dateline">{esc(SITE_DATE)}</p>
+    </header>
+    <p class="intro">{esc(INTRO)}</p>
+    <ol class="lectures">
+      {''.join(items)}
+    </ol>
+  </main>
+  {site_footer()}
+"""
+    return page_shell(
+        title=f"{SITE_TITLE} \u00b7 {SITE_AUTHOR}",
+        description=INTRO,
+        canonical=f"{BASE_URL}/",
+        css_prefix="",
+        body_class="home",
+        body=body,
+        article=False,
+    )
+
+
+def build_lecture(lectures, i: int) -> str:
+    lec = lectures[i]
+    article = md_to_html(lec["text"])
+    n = f"Reply {ROMAN[i]} of {ROMAN[len(lectures)-1]}"
+    body = f"""{site_bar("../")}
+  {pager(lectures, i)}
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      {article}
+    </article>
+  </main>
+  {pager(lectures, i)}
+  <p class="lecture-foot">{n} \u00b7 {lec['words']:,} words \u00b7 reply to {esc(lec.get("reply_to",""))} \u00b7 <a href="{REPO_BLOB}/{lec['file']}">{esc(lec['file'])}</a></p>
+  {site_footer()}
+"""
+    return page_shell(
+        title=f"{lec['title']} \u00b7 {SITE_TITLE}",
+        description=lec["description"],
+        canonical=f"{BASE_URL}/{lec['slug']}/",
+        css_prefix="../",
+        body_class="lecture-page",
+        body=body,
+        article=True,
+    )
+
+
+def build_404() -> str:
+    body = f"""{site_bar("./")}
+  <main id="main">
+    <header class="masthead">
+      <p class="kicker">Not found</p>
+      <h1>This page is not here</h1>
+      <p class="dateline"><a href="./">Return to the replies</a></p>
+    </header>
+  </main>
+  {site_footer()}
+"""
+    return page_shell(
+        title=f"Not found \u00b7 {SITE_TITLE}",
+        description="This page is not in the reply series.",
+        canonical=f"{BASE_URL}/404.html",
+        css_prefix="",
+        body_class="home",
+        body=body,
+    )
+
+
+def main() -> None:
+    lectures = []
+    for spec in LECTURES:
+        text = (ROOT / spec["file"]).read_text(encoding="utf-8")
+        item = dict(spec)
+        item["text"] = text
+        item["title"] = title_from(text)
+        item["words"] = word_count(text)
+        lectures.append(item)
+
+    if DOCS.exists():
+        shutil.rmtree(DOCS)
+    ASSETS.mkdir(parents=True)
+    shutil.copyfile(STYLE_SRC, ASSETS / "style.css")
+    (ASSETS / "pygments.css").write_text(FORMATTER.get_style_defs(".highlight"), encoding="utf-8")
+    (DOCS / ".nojekyll").write_text("", encoding="utf-8")
+    (DOCS / "index.html").write_text(build_index(lectures), encoding="utf-8")
+    (DOCS / "404.html").write_text(build_404(), encoding="utf-8")
+    for i, lec in enumerate(lectures):
+        d = DOCS / lec["slug"]
+        d.mkdir()
+        (d / "index.html").write_text(build_lecture(lectures, i), encoding="utf-8")
+        print(f"wrote {lec['slug']} ({lec['words']} words, title={lec['title']})")
+    SLIDES_SRC = Path("/workspace/wittgenstein-lean-reply-slides")
+    if SLIDES_SRC.exists():
+        for sub in SLIDES_SRC.iterdir():
+            if sub.is_dir() and (sub.name == "assets" or sub.name[:2].isdigit()):
+                shutil.copytree(sub, DOCS / "slides" / sub.name)
+    print(f"built {len(lectures)} replies into {DOCS}")
+
+
+if __name__ == "__main__":
+    main()
