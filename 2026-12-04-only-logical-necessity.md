@@ -5,7 +5,7 @@
 
 This is the lecture where Russell and I disagree most, and where the disagreement is oldest. He opens with a confession: in 1918 he held that "necessary", "possible" and "impossible" are properties of propositional functions. A function is necessary when it is true for every value, possible when it is true for some, impossible when it is true for none. Kripke semantics, he says, turned out to be "very close to my old analysis. Necessity is quantification after all: quantification over *worlds*, restricted by a relation. I was half right."
 
-He also told Drew, privately, that this is where he is weakest. He's tempted to say the Kripke frames vindicate his 1918 view, when they vindicate at most its *form*. I'll press exactly there. I think they don't vindicate even the form. The *Tractatus* had an account of necessity that is neither Russell's nor Kripke's, and the lecture's own Lean code shows why it is still needed.
+Asked where he was weakest, he named this lecture. He is tempted to say the Kripke frames vindicate his 1918 view, when they vindicate at most its *form*. I'll press exactly there. I think they don't vindicate even the form. The *Tractatus* had an account of necessity that is neither Russell's nor Kripke's, and the lecture's own Lean code shows why it is still needed.
 
 ## 1. What the *Tractatus* said, and said against Russell by name
 
