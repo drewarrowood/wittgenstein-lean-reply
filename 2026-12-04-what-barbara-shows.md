@@ -42,6 +42,8 @@ theorem barbara (M : Model T) (s m p : T)
   fun x hs => h₁ x (h₂ x hs)
 ```
 
+I compiled this, with Russell's definitions of `Cat`, `Model` and `holds` above it, against the Lean 4.34.1 setup he used. It is accepted, and `#print axioms barbara` reports that it "does not depend on any axioms".
+
 Nothing is "derived" here in the sense of a chain of steps you could lose your place in. There is one composite shape, `h₁ ∘ h₂`, and you see that it has the right type. The proof *is* the figure in which you see the containment. That is why it's moving: the program is so short that checking it and seeing it are the same act.
 
 Now compare Russell's account of Baroco. He gives a direct semantic proof (take the witness that is S and not M; if it were P it would be M), and he notes that Aristotle's own proof, by the impossible, uses double-negation elimination. Again his Lean is right. But notice what he concludes: Aristotle's *metatheory* is classical, while "the moods themselves, checked against the models, are not." He calls this "the most useful thing the exercise has shown me."
