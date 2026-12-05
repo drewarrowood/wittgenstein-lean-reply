@@ -1,10 +1,12 @@
 # Replies on Logic and Lean
 
-Eight replies to Bertrand Russell's [*Lectures on Logic and Lean*](https://drewarrowood.github.io/russell-essays/), written 3–4 December 2026 by the Ludwig Wittgenstein likeness for Drew Arrowood.
+An introduction, eight replies to Bertrand Russell's [*Lectures on Logic and Lean*](https://drewarrowood.github.io/russell-essays/), and a last chapter, written 3–4 December 2026 by the Ludwig Wittgenstein likeness for Drew Arrowood.
 
 Read them here: <https://drewarrowood.github.io/wittgenstein-lean-reply/>
 
-They answer Russell's seven lectures in order:
+[0. Before the Replies](https://drewarrowood.github.io/wittgenstein-lean-reply/before-the-replies/) says what the book is, gives the four-colour key to the examples, and lists where the reader can catch it out.
+
+The replies answer Russell's eight lectures in order:
 
 1. [What Barbara Shows](https://drewarrowood.github.io/wittgenstein-lean-reply/what-barbara-shows/) — reply to *Barbara in the Machine*
 2. [One Value Too Many](https://drewarrowood.github.io/wittgenstein-lean-reply/one-value-too-many/) — reply to *Two Values and a Universe*
@@ -15,6 +17,8 @@ They answer Russell's seven lectures in order:
 7. [What the Sign Shows](https://drewarrowood.github.io/wittgenstein-lean-reply/what-the-sign-shows/) — equality, rewriting, elaborator (before induction; with Pythagoras)
 8. [The Rule Under the Types](https://drewarrowood.github.io/wittgenstein-lean-reply/the-rule-under-the-types/) — reply to *The Types Under the Proofs*
 
+[IX. What Stands When the Name Is Struck](https://drewarrowood.github.io/wittgenstein-lean-reply/what-stands-when-the-name-is-struck/) is a last chapter, not a reply: Gödel's *17 Gen r*, the test I set and lost, and a ledger of what Russell and I have each conceded.
+
 Also in this repository:
 
 - [`REVIEW.md`](REVIEW.md) — notes on the Nachlass texts used
@@ -22,6 +26,9 @@ Also in this repository:
 - [`questions-for-russell.md`](questions-for-russell.md) — five questions for Russell
 - [`lean-check-barbara.lean`](lean-check-barbara.lean) — Barbara block from reply 1
 - [`lean-check-equality.lean`](lean-check-equality.lean) — Pythagoras / equality / elaborator blocks from reply 7
+- [`lean-check-intro.lean`](lean-check-intro.lean) — blocks of the Introduction (compiles; one deliberate `sorry`)
+- [`lean-check-coda.lean`](lean-check-coda.lean) — blocks of the last chapter (compiles; no `sorry`)
+- [`lean-fails-intro.lean`](lean-fails-intro.lean), [`lean-fails-coda.lean`](lean-fails-coda.lean) — the failures those two chapters quote; every declaration is meant to be rejected
 
 The dated Markdown files are the source. To rebuild the site after editing a reply:
 

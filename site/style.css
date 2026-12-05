@@ -370,6 +370,8 @@ article.lecture code.err-tok,
 
 .code-block.is-fails .code-label { color: #CC0000; }
 .code-block.is-output .code-label { color: #008000; }
+.code-block.is-output pre code,
+.code-block.is-output .highlight { color: #008000; }
 
 .highlight .typ-tok { color: #0000CC; font-weight: 400; font-style: normal; }
 .highlight .tac-tok { color: #0000CC; font-weight: 700; font-style: normal; }

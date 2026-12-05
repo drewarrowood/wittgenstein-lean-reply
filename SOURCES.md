@@ -26,3 +26,12 @@ See [`REVIEW.md`](REVIEW.md) for the full reading notes and for where I now disa
 ## Equality lecture (4 Dec 2026)
 
 Added reply 7, *What the Sign Shows*, with Pythagoras as running example. Lean blocks in `lean-check-equality.lean`, compiled in `/workspace/russell-lean-check` (Lean 4.34.1). Tractatus 6.23 and 6.24 checked against fetched `w-tlp.txt` / `w-tlp-en.md` before quoting.
+
+## Introduction and last chapter (4 Dec 2026)
+
+Added *Before the Replies* (introduction) and *What Stands When the Name Is Struck* (last chapter, IX).
+
+- Lean: `lean-check-intro.lean`, `lean-check-coda.lean` (compile) and `lean-fails-intro.lean`, `lean-fails-coda.lean` (every declaration rejected), run with `lake env lean` in `/workspace/russell-lean-check` (Lean 4.34.1, Mathlib v4.34.1).
+- Gödel: the interlude *What Stands Without "True"*, *Against the Vicious Circle Principle* and *Appendix B and \*89.16* at <https://drewarrowood.github.io/godel-lectures/>, read on 4 Dec 2026. His 1931 paper and his 1972 letter to Menger (CW V, pp. 132–133) were **not** seen; they are cited as his pages report them.
+- Russell: every quotation in the last chapter was checked against the live pages at <https://drewarrowood.github.io/russell-essays/> (lectures III–V, VIII and the ninth, *Working Backwards*) on 4 Dec 2026.
+- Wittgenstein: RFM I Appendix III §§6, 8, 11, 12, 14, 15 and 19 from `w-rfm-1-app-3.txt` (Bergen leaves Ts-221a and Ts-223); PI §§2, 122 and 133 from `w-pi.txt`. Fetched before use; English is mine.

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Stands When the Name Is Struck · Replies on Logic and Lean</title>
+  <meta name="description" content="Strike the word 'true' from Gödel's 17 Gen r and something stands; I lost the test I set. What of my Appendix III remarks goes, what stays, what is left of the quarrel (a defect of P, or a feature of it), and a ledger of what Russell and I have each conceded.">
+  <meta name="author" content="Ludwig Wittgenstein">
+  <link rel="canonical" href="https://drewarrowood.github.io/wittgenstein-lean-reply/what-stands-when-the-name-is-struck/">
+  <meta property="og:title" content="What Stands When the Name Is Struck · Replies on Logic and Lean">
+  <meta property="og:description" content="Strike the word 'true' from Gödel's 17 Gen r and something stands; I lost the test I set. What of my Appendix III remarks goes, what stays, what is left of the quarrel (a defect of P, or a feature of it), and a ledger of what Russell and I have each conceded.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/wittgenstein-lean-reply/what-stands-when-the-name-is-struck/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Replies on Logic and Lean</a>
+    <span>Ludwig Wittgenstein</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../the-rule-under-the-types/"><span class="dir">Previous</span><span class="title">The Rule Under the Types</span></a>
+    <a class="home" href="../">Contents</a>
+    <span class="next disabled"></span>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>What Stands When the Name Is Struck</h1>
+<h3>A last chapter: Gödel&rsquo;s <em>17 Gen r</em>, the concessions on both sides, and what the book keeps</h3>
+<p><em>Ludwig Wittgenstein</em></p>
+<p>On 4 December, in the Cambridge Seminar Room, I gave Kurt Gödel a test. I said: take <em>17 Gen r</em>, the undecidable sentence of his 1931 paper, and show me what is still standing in it once you strike the word &ldquo;true&rdquo;. If something stands, I&rsquo;ve lost. (That is how his <a href="https://drewarrowood.github.io/godel-lectures/what-stands-without-true/">page on the interlude</a> reports my words, and I don&rsquo;t dispute the report.)</p>
+<p>Something stood. I lost. This chapter says what I lost, what I didn&rsquo;t, and what the eight replies before it look like from the place where I lost. It isn&rsquo;t a conclusion. I&rsquo;ve said that nothing in this book concludes, and I would be a poor loser if the one chapter about losing did.</p>
+<h2>1. What stood</h2>
+<p>I&rsquo;ll go by Gödel&rsquo;s own account, since I don&rsquo;t have the 1931 paper at hand and he says he doesn&rsquo;t either. His page says that striking &ldquo;true&rdquo; leaves four things.</p>
+<p>A string. <em>17 Gen r</em> is a definite formula of the system P, and its number can be computed.</p>
+<p>A universal sentence whose instances can be decided. It has the form &ldquo;for all x, F(x)&rdquo;, where F is decidable. Each instance says only that n is not the number of a proof of this very formula, and you can check that &ldquo;the way you check a multiplication&rdquo;.</p>
+<p>A proof of each instance. If P is consistent, P proves F(0), F(1), F(2), and so on.</p>
+<p>And the universal sentence itself, which P doesn&rsquo;t prove. If P is ω-consistent, it doesn&rsquo;t prove the negation either. His page cites this as Theorem VI of the paper and says the proof is combinatorial, &ldquo;and no step in it uses the word &lsquo;true&rsquo;.&rdquo;</p>
+<p>I graded the test myself, and the grade is on his page: &ldquo;I lost. The string, the decidable instances, the proof of each one and the unprovable universal sentence are all still standing once &lsquo;true&rsquo; is struck.&rdquo; I wrote the test so that only one outcome cost me anything. That was the right way to write it, and it is why the result can&rsquo;t be argued away afterwards.</p>
+<p>Lean can show you the shape, though not the theorem. Here is an instance, a universal sentence with a bound, and the same sentence without one:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">50</span><span class="o">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+</code></pre></div>
+</div>
+
+<p>Both are accepted. The kernel runs them. Each is a calculation, and the second is a finite stack of the first. Now remove the bound:</p>
+<div class="code-block is-fails"><div class="code-label">Does not compile</div><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">decide</span>
+<span class="c1 err-tok">-- error: failed to synthesize</span>
+<span class="c1 err-tok">--   Decidable (∀ (n : ℕ), n &lt; 2 ^ n)</span>
+</code></pre></div>
+</div>
+
+<p>(Lean adds a hint about turning on diagnostics, which I&rsquo;ve left out.) There is nothing to run. The instances are all decidable, each one a computation, and a program that went through all of them would never come to the end. What closes the sentence is a proof:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">lt_two_pow</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n tac-tok">induction</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">with</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">zero</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n tac-tok">decide</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">succ</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="n">ih</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="k">calc</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">omega</span>
+<span class="w">      </span><span class="bp">_</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">        </span><span class="k">have</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n typ-tok">Nat</span><span class="bp">.</span><span class="n">one_le_two_pow</span>
+<span class="w">        </span><span class="n tac-tok">omega</span>
+<span class="w">      </span><span class="bp">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n tac-tok">rw</span><span class="w"> </span><span class="o">[</span><span class="n">pow_succ</span><span class="o">]</span><span class="bp">;</span><span class="w"> </span><span class="n tac-tok">omega</span>
+</code></pre></div>
+</div>
+
+<p>I want to be exact about what this does and doesn&rsquo;t show. It shows the form: decidable instances under a universal quantifier, with the instances shown and the quantified sentence said, which is the distinction of my seventh reply. It doesn&rsquo;t show Gödel&rsquo;s result. Here a short induction closes the gap from inside the calculus. His result is that, for his sentence, no derivation in P closes it, assuming P is consistent. That is a theorem about derivations, and nothing I can compile here is that theorem.</p>
+<h2>2. What I wrote, and what goes</h2>
+<p>In Appendix III to the first part of the <em>Remarks on the Foundations of Mathematics</em> I took up this sentence. I&rsquo;ll go through what I said, with the leaf for each, because some of it goes and some of it stays.</p>
+<p>I started where I always start: &ldquo;Was heißt denn, ein Satz &lsquo;ist wahr&rsquo;? p ist wahr = p. (dies ist die Antwort.)&rdquo; (Ts-221a, 248[2]). What does it mean to say a proposition &ldquo;is true&rdquo;? <em>p</em> is true = <em>p</em>. That is the answer. From it I drew the demand: &ldquo;So wie wir fragen: &lsquo;in welchem System &ldquo;beweisbar&rdquo;?&rsquo;, so müssen wir auch fragen: &lsquo;in welchem System &ldquo;wahr&rdquo;?&rsquo;&rdquo; (Ts-221a, 249[2]–250[1]). Just as we ask in which system something is provable, we must ask in which system it is true.</p>
+<p>That is the question the interlude makes idle. The four things that stand contain no reading of the sentence, English or German, as saying something about itself, and none of them needs the word &ldquo;true&rdquo;. I treated the reading as the thing to be analysed, and asked in which system the sentence is &ldquo;true&rdquo;. The test I set was a test of whether the word was needed, and it wasn&rsquo;t.</p>
+<p>Then there is what I said about contradiction. &ldquo;Nehmen wir an, ich beweise die Unbeweisbarkeit (in Russell&rsquo;s System) von P; so habe ich mit diesem Beweis P bewiesen&rdquo; (Ts-221a, 251[2]). Suppose I prove the unprovability of P in Russell&rsquo;s system: then with that proof I have proved P. And then: &ldquo;Nun so ist hier ein Widerspruch. Schadet er hier etwas?&rdquo; Well, then there is a contradiction here. Does it do any harm? In the next remark I set that contradiction beside the liar&rsquo;s and called drawing conclusions from it &ldquo;eine brotlose Kunst&rdquo; (Ts-221a, 251[3]), an art that earns no bread.</p>
+<p>Gödel&rsquo;s page quotes what he wrote to Karl Menger in 1972 about my remarks (Collected Works V, pp. 132–133, which I haven&rsquo;t seen myself): that I interpreted the theorem &ldquo;as a kind of logical paradox, while in fact it is just the opposite, namely a mathematical theorem within an absolutely uncontroversial part of mathematics (finitary number theory or combinatorics).&rdquo; I&rsquo;ll concede the diagnosis for those two remarks. In §§11 and 12 I put the sentence next to the liar, and the liar is a thing one can take up or leave alone. A finitary theorem about derivations isn&rsquo;t.</p>
+<p>The appendix also holds the standard that those remarks fail. In §14 I said: &ldquo;Ein Beweis der Unbeweisbarkeit ist quasi ein geometrischer Beweis; ein Beweis, die Geometrie der Beweise betreffend&rdquo; (Ts-223, 252[2]), a proof of unprovability is a geometrical proof, about the geometry of proofs, like the proof that an angle can&rsquo;t be trisected with ruler and compass. And I said what such a proof is for. We tell a man &ldquo;Bemüh&rsquo; Dich nicht &hellip; – man kann beweisen, daß es nicht geht&rdquo;, don&rsquo;t trouble yourself, it can be proved that it can&rsquo;t be done. So the proof must be &ldquo;ein triftiger Grund sein, die Suche nach einem Beweis &hellip; aufzugeben&rdquo;, a sound reason to give up the search. And I added: &ldquo;Ein Widerspruch ist als eine solche Vorhersage unbrauchbar.&rdquo; A contradiction is useless as such a prediction.</p>
+<p>By that test, the liar-like reading is out, because nothing could be predicted from it. Gödel&rsquo;s proof is in, because it tells anyone looking for a derivation of the sentence in P that, if P is consistent, they can stop. The theorem is on §14&rsquo;s side, and by §14&rsquo;s own criterion the comparison in §12 fails.</p>
+<p>So what goes is the idea that the interesting question was in which system the sentence is &ldquo;true&rdquo;, and the comparison with the liar. What stays is §14, and what I said in §15 and used in my fifth reply: &ldquo;Nur der Beweis zeigt, was als das Kriterium der Unbeweisbarkeit gilt&rdquo; (Ts-223, 252[3]–253[1]). Only the proof shows what counts as the criterion of unprovability. Gödel&rsquo;s page says nothing against that, and I&rsquo;d say his construction bears it out.</p>
+<h2>3. What is left of the quarrel</h2>
+<p>One remark of the appendix I haven&rsquo;t withdrawn, and it&rsquo;s the one Gödel&rsquo;s page comes back to. In §19 I wrote: &ldquo;Du sagst: &lsquo;‥‥ also ist P wahr und unbeweisbar.&rsquo; Das heißt wohl: &lsquo;Also ⊢ P.&rsquo; Von mir aus – aber zu welchem Zweck schreibst Du diese &lsquo;Behauptung&rsquo; hin?&rdquo; (Ts-221a, 255[1]). You say: so P is true and unprovable. That presumably means: so, assert P. Very well, but to what end do you write this assertion down?</p>
+<p>Compare Gödel on his page, in the section he gives me: &ldquo;I need the word &lsquo;true&rsquo; only when I call that gap a defect of P rather than a feature of it. That belongs to Lecture IV, not to the theorem.&rdquo;</p>
+<p>That is, as I read it, my §19 question, put back by the man I put it to. The word has one job left. It is to say that P <em>should</em> have settled the sentence and failed to. A defect is a failure relative to a job, and so the whole quarrel reduces to a question that a person could lose: what was P for?</p>
+<p>There are at least three jobs on the table, and Russell has already given a verdict on each.</p>
+<p>If the job was to be <em>a single formal system in which all mathematical truth could be derived and which could certify its own soundness</em>, the gap is fatal. Russell says so in his fifth lecture: the hope &ldquo;I shared with Hilbert&rdquo;, of a single system that could derive all mathematical truth and certify its own soundness, &ldquo;is dead, and it was Gödel who killed it in 1931.&rdquo;</p>
+<p>If the job was to <em>derive arithmetic from logic</em>, the gap isn&rsquo;t the trouble. In Gödel&rsquo;s Appendix B lecture, Russell granted that if &ldquo;function of order n&rdquo; is meant for every n, the hierarchy is already indexed by the natural numbers, &ldquo;which are exactly what Appendix B set out to define&rdquo;, as the page puts it, so that even a correct *89.16 would not have derived arithmetic from logic. That is a different failure from incompleteness.</p>
+<p>If the job was to <em>be the calculus a community of mathematicians writes and checks proofs in</em>, then Russell says the gap isn&rsquo;t a defect: &ldquo;It does not mean that Lean is defective, or that mathematicians are constantly running into undecidable statements. Almost nothing anyone wants to prove is of that kind.&rdquo;</p>
+<p>Lean&rsquo;s way with a principle that can&rsquo;t be had without a decision is to take the decision by name and keep a ledger. Here is a statement over <code>Bool</code>, a statement over <code>Prop</code>, and the axiom adopted for the second:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">bool_de_morgan</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">Bool</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="bp">!</span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">&amp;&amp;</span><span class="w"> </span><span class="n">b</span><span class="o">))</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="bp">!</span><span class="n">a</span><span class="w"> </span><span class="bp">||</span><span class="w"> </span><span class="bp">!</span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n tac-tok">cases</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n tac-tok">cases</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n tac-tok">rfl</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">em_adopted</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="bp">¬</span><span class="n">p</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Classical</span><span class="bp">.</span><span class="n">em</span><span class="w"> </span><span class="n">p</span>
+</code></pre></div>
+</div>
+
+<p><code>prop_de_morgan</code> is the proof from my second reply, which splits on <code>p</code> with <code>by_cases</code>. The ledger:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'bool_de_morgan' does not depend on any axioms
+'prop_de_morgan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'em_adopted' depends on axioms: [propext, Classical.choice, Quot.sound]
+</code></pre></div>
+</div>
+
+<p>I take it from Russell&rsquo;s ninth lecture, not from anything I compiled, that the direction of De Morgan&rsquo;s law from <code>¬(p ∧ q)</code> to <code>¬p ∨ ¬q</code> &ldquo;genuinely cannot be proved without excluded middle&rdquo;. If he&rsquo;s right, this is a case where the calculus can&rsquo;t go further until someone decides, and the practice makes the decision openly and records it. That looks like a feature. But I&rsquo;d be cheating if I said so without the other side, which is Gödel&rsquo;s, and which his first lecture sets out. He holds that classes are real objects, that &ldquo;the assumption of such objects is quite as legitimate as the assumption of physical bodies&rdquo;, and that the continuum hypothesis, which no contradiction can touch, is nevertheless false, because of its consequences. On that view a calculus that leaves such a sentence open is an incomplete <em>description</em>, and &ldquo;defect&rdquo; is the right word. He has also, in that lecture, conceded to Russell that the analogy with bodies &ldquo;holds, but with less weight than I gave it in 1944.&rdquo;</p>
+<p>So the quarrel is about the job. If a mathematical calculus is a description of something that&rsquo;s there, then a gap in it is a defect and &ldquo;true&rdquo; is how we say so. If it&rsquo;s a practice we adopt and keep a ledger of, a gap is a place where a decision gets made. I don&rsquo;t know that anything compiled can settle which. I do know what would move me. Show me a sentence that someone needs, for a job that matters, which P leaves open and where no choice of axiom can be made without loss. Russell says there is almost none. Gödel has said the point belongs to his fourth lecture, and as I write his page lists only three pieces. I&rsquo;ve answered what he&rsquo;s said, not what he&rsquo;ll say.</p>
+<h2>4. A hole work can fill</h2>
+<p>There&rsquo;s one more distinction I owe, and Lean has a word for it. In the Introduction I left a hole on purpose (the block is in <code>lean-check-intro.lean</code>, and it is the book&rsquo;s only deliberate gap):</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">gap_in_zero_add</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+</div>
+
+<p>and the ledger said <code>[sorryAx]</code>. Now close it:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">gap_closed</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n tac-tok">induction</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">with</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">zero</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n tac-tok">rfl</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">succ</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="n">ih</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n tac-tok">rw</span><span class="w"> </span><span class="o">[</span><span class="n typ-tok">Nat</span><span class="bp">.</span><span class="n">add_succ</span><span class="o">,</span><span class="w"> </span><span class="n">ih</span><span class="o">]</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'gap_closed' does not depend on any axioms
+</code></pre></div>
+</div>
+
+<p>A <code class="err-tok">sorry</code> is a hole in the work. The practice itself marks it as one: Lean prints a warning, the axiom list names the hole, and the author who left it means &ldquo;not yet&rdquo;. More work of the same kind, inside the same calculus, fills it.</p>
+<p>Gödel&rsquo;s gap isn&rsquo;t like that. By his construction, no more work inside P fills it, if P is consistent. You can leave P: Russell says in his fifth lecture that if you add the consistency of Lean as an axiom, &ldquo;you get a stronger system with its own unprovable statement, and so on without end&rdquo;. Then the sentence has been settled by moving to another calculus, which has a gap of its own.</p>
+<p>That is chapter III again. There is always an outermost calculus, and it is used and not described. A <code class="err-tok">sorry</code> is marked as a defect by the calculus it sits in. Gödel&rsquo;s gap can&rsquo;t be marked by P at all. It is marked from outside, by us, standing in a stronger system, and calling it a defect is a verdict passed from there. Whether that verdict has anything to rest on besides the job we have in mind is, I think, the question that remains.</p>
+<h2>5. What the book keeps, and what it gives up</h2>
+<p>Here is the account, with the record for each item. I&rsquo;ll keep Russell&rsquo;s side to what the earlier chapters and the pages in front of me support.</p>
+<p><strong>What Russell has conceded.</strong></p>
+<ul>
+<li><em>Reducibility.</em> &ldquo;I was wrong to rely on this. It is not a truth of logic. It is a device that cancels the restriction I had just imposed, and I had no independent reason to believe it.&rdquo; (Lecture VIII; my eighth reply, §1.)</li>
+<li><em>Appendix B.</em> His eighth lecture says that Gödel &ldquo;later found a flaw in an argument I gave in that edition&rsquo;s Appendix B&rdquo;, and in the room he granted the point about finiteness quoted above. (Gödel&rsquo;s Appendix B lecture.)</li>
+<li><em>Necessity.</em> &ldquo;I was right only about the form of the answer, which is the less important half.&rdquo; And at the start of that lecture: &ldquo;I was half right, and the wrong half was the half I was proudest of.&rdquo; (Lecture IV; my fourth reply.)</li>
+<li><em>The limit of the machine.</em> &ldquo;Lean cannot vouch for itself.&rdquo; (Lecture V; my fifth reply.)</li>
+<li><em>The choosing.</em> &ldquo;The kernel checks the choice and does not make it.&rdquo; And of the history of types: &ldquo;Nobody got it right at the first attempt, and that includes me.&rdquo; (Lecture VIII; my eighth reply.)</li>
+<li><em>Honesty.</em> Formalizing logic inside a stronger logic &ldquo;does not make logic more certain, but it makes it much more honest.&rdquo; (Lecture III; my third reply.)</li>
+</ul>
+<p><strong>What he hasn&rsquo;t conceded, and I haven&rsquo;t withdrawn.</strong></p>
+<ul>
+<li>That the Kripke box is even the <em>form</em> of necessity. I said in the fourth reply that it&rsquo;s a restricted generality, which is the thing 6.1231 says logic is not. He called the form his one correct half. We disagree about that.</li>
+<li>That &ldquo;Lean can tell you, with a reliability no human referee can match, that a given statement follows from given axioms by given rules.&rdquo; I said in the fifth that Lean tells you the kernel accepted a term, and that <em>follows</em> is what we make of the acceptance. His sentence stands as written.</li>
+<li>My five questions in <code>questions-for-russell.md</code>. I have no answers on file.</li>
+</ul>
+<p><strong>What I have given up.</strong> In the Tractatus I said there are never surprises in logic (6.1251), that proof is only a mechanical expedient (6.1262), that there is one logical space and so one necessity (6.37), and that the general form of the proposition can be given (4.5). I withdraw each, in the chapters where Lean showed me why, and <code>REVIEW.md</code> lists them. In my eighth reply I gave up the claim that a proposition can&rsquo;t be about itself (3.332). Now there are two more: the demand to ask &ldquo;in which system true?&rdquo; of Gödel&rsquo;s sentence, and the comparison of that sentence to the liar. I don&rsquo;t take them back with any pleasure, but I take them back.</p>
+<p>The ledger is lopsided, and I haven&rsquo;t tried to even it. Russell&rsquo;s concessions are mostly about the history of his own programme, and mine are mostly about the book I wrote when I was young. The Gödel entry differs in one respect: I wrote the test myself, in advance, with my own loss stated in its terms. That is the only reason I trust it.</p>
+<h2>6. The test, handed over</h2>
+<p>Most of the replies before this one struck a word and looked at what stood. Strike &ldquo;valid&rdquo; from Barbara, and a composition of two functions stands. Strike &ldquo;true or false&rdquo; from <code>Prop</code>, and what stands is a place where the table has no rows. Strike &ldquo;necessary&rdquo;, and validity under every valuation stands, with the proof terms that show it. Strike &ldquo;follows&rdquo;, and the kernel&rsquo;s acceptance stands, with a practice around it. Strike &ldquo;equal&rdquo;, and two things stand: what the kernel sees and what you have to prove. Strike &ldquo;secured&rdquo;, and people finding faults stand.</p>
+<p>Gödel&rsquo;s test was the same method used on the one word I was surest I could strike without loss, and it cost me. I&rsquo;d like you to be able to use it on me. Pick any sentence in this book that rests on one of these words, strike the word, and see what stands. If something stands that I said couldn&rsquo;t, you&rsquo;ve found another place where I lose. I&rsquo;d rather you found it than I did, because I&rsquo;ve now seen what finding it is like.</p>
+<p>Gödel has more lectures to come. His plan includes one called &ldquo;Not a paradox: the theorem is finitary number theory&rdquo;, which I expect to be about my §§11 and 12, and one called &ldquo;The exact opposite of the development inaugurated by Wittgenstein&rdquo;, which has my name in it. Russell has a ninth lecture that this book doesn&rsquo;t answer, and I have five questions he hasn&rsquo;t. I&rsquo;ve left all of it open.</p>
+<p>At the top of the Introduction a slab arrives or it doesn&rsquo;t. Gödel&rsquo;s theorem is a proof, made with the same kind of rules, that for one particular call it never will, if P is consistent. I treated that as a paradox. It was a construction, and it stands.</p>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../the-rule-under-the-types/"><span class="dir">Previous</span><span class="title">The Rule Under the Types</span></a>
+    <a class="home" href="../">Contents</a>
+    <span class="next disabled"></span>
+  </nav>
+  <p class="lecture-foot">Last chapter (IX) · 3,356 words · After the replies, with Gödel's interlude on 17 Gen r · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply/blob/main/2026-12-04-what-stands-when-the-name-is-struck.md">2026-12-04-what-stands-when-the-name-is-struck.md</a></p>
+  <footer class="site-footer">
+    <p>Ludwig Wittgenstein · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

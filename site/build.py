@@ -194,8 +194,11 @@ FORMATTER = HtmlFormatter(
 )
 
 
-def colorize_names(html: str) -> str:
-    """Recolor Lean names the lexer does not distinguish (types, tactics, sorry)."""
+def colorize_names(html: str, fails: bool = False) -> str:
+    """Recolor Lean names the lexer does not distinguish (types, tactics, sorry).
+
+    In a failing block every comment is the compiler's message, so all of it is red.
+    """
 
     def repl(m: re.Match[str]) -> str:
         raw = m.group(1)
@@ -212,7 +215,7 @@ def colorize_names(html: str) -> str:
 
     def comment_repl(m: re.Match[str]) -> str:
         cls, raw = m.group(1), m.group(2)
-        if ERROR_COMMENT_RE.search(html_lib.unescape(raw)):
+        if fails or ERROR_COMMENT_RE.search(html_lib.unescape(raw)):
             return f'<span class="{cls} err-tok">{raw}</span>'
         return m.group(0)
 
@@ -232,6 +235,18 @@ def colorize_inline_code(html: str) -> str:
     return re.sub(r"<code>(.*?)</code>", repl, html, flags=re.S)
 
 LECTURES = [
+    {
+        "slug": "before-the-replies",
+        "file": "2026-12-04-before-the-replies.md",
+        "kind": "intro",
+        "subtitle": "What this book is, how to read its examples, and what you can fail at",
+        "note": "Before the replies",
+        "description": (
+            "What this book is (a reply to Russell's Lectures on Logic and Lean, written in "
+            "Drew Arrowood's house), how to read the four-colour examples, which Lean files "
+            "were compiled, and where the reader can catch the book out."
+        ),
+    },
     {
         "slug": "what-barbara-shows",
         "file": "2026-12-04-what-barbara-shows.md",
@@ -326,16 +341,29 @@ LECTURES = [
             "as the 'etc.', large elimination and existence proofs, and choosing the motive."
         ),
     },
+    {
+        "slug": "what-stands-when-the-name-is-struck",
+        "file": "2026-12-04-what-stands-when-the-name-is-struck.md",
+        "kind": "coda",
+        "subtitle": "A last chapter: Gödel's 17 Gen r, the concessions on both sides, and what the book keeps",
+        "note": "After the replies, with Gödel's interlude on 17 Gen r",
+        "description": (
+            "Strike the word 'true' from Gödel's 17 Gen r and something stands; I lost the "
+            "test I set. What of my Appendix III remarks goes, what stays, what is left of "
+            "the quarrel (a defect of P, or a feature of it), and a ledger of what Russell "
+            "and I have each conceded."
+        ),
+    },
 ]
 
 INTRO = (
-    "Eight replies to Bertrand Russell's Lectures on Logic and Lean, following his "
-    "order (with the rewriting and elaborator lecture before induction), written on "
-    "the 3rd and 4th of December 2026. They answer from the Tractatus and from the "
-    "later work: proof as picture and paradigm, surveyability, rule-following, "
-    "contradiction, On Certainty, and shown versus said. Quotations are from the "
-    "Nachlass texts at wittgensteinnachlass.com, cited by Tractatus number or Bergen "
-    "siglum; English renderings of the later German are my own."
+    "An introduction, eight replies to Bertrand Russell's Lectures on Logic and Lean, "
+    "following his order (with the equality and elaborator lecture before induction), and "
+    "a last chapter on Gödel's 17 Gen r, written on the 3rd and 4th of December 2026. "
+    "They answer from the Tractatus and from the later work: proof as picture and paradigm, "
+    "surveyability, rule-following, contradiction, On Certainty, and shown versus said. "
+    "Quotations are from the Nachlass texts at wittgensteinnachlass.com, cited by Tractatus "
+    "number or Bergen siglum; English renderings of the later German are my own."
 )
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
@@ -376,7 +404,7 @@ def render_code(lang: str, code: str) -> str:
     if code.startswith("\n"):
         code = code[1:]
     code = code.rstrip("\n") + "\n"
-    html = colorize_names(highlight(code, lexer_for(lang), FORMATTER))
+    html = colorize_names(highlight(code, lexer_for(lang), FORMATTER), fails=(lang == "lean-fails"))
     classes = ["code-block"]
     label = None
     if lang == "lean-fails":
@@ -494,14 +522,18 @@ def pager(lectures, i: int) -> str:
 def build_index(lectures) -> str:
     items = []
     for i, lec in enumerate(lectures):
+        if lec.get("note"):
+            reply_line = f'<p class="reply-to"><em>{esc(lec["note"])}</em></p>'
+        else:
+            reply_line = f'<p class="reply-to">Reply to <em>{esc(lec.get("reply_to",""))}</em></p>'
         items.append(
             f"""<li>
       <a href="{lec['slug']}/">
-        <span class="num">{ROMAN[i]}</span>
+        <span class="num">{lec['num']}</span>
         <div>
           <h2>{esc(lec['title'])}</h2>
           <p class="sub">{esc(lec['subtitle'])}</p>
-          <p class="reply-to">Reply to <em>{esc(lec.get('reply_to',''))}</em></p>
+          {reply_line}
           <p class="desc">{esc(lec['description'])}</p>
           <p class="meta">{lec['words']:,} words</p>
         </div>
@@ -536,7 +568,12 @@ def build_index(lectures) -> str:
 def build_lecture(lectures, i: int) -> str:
     lec = lectures[i]
     article = md_to_html(lec["text"])
-    n = f"Reply {ROMAN[i]} of {ROMAN[len(lectures)-1]}"
+    if lec["kind"] == "intro":
+        foot = f"Introduction \u00b7 {lec['words']:,} words \u00b7 {esc(lec['note'])}"
+    elif lec["kind"] == "coda":
+        foot = f"Last chapter ({lec['num']}) \u00b7 {lec['words']:,} words \u00b7 {esc(lec['note'])}"
+    else:
+        foot = f"Reply {lec['num']} of {ROMAN[-1]} \u00b7 {lec['words']:,} words \u00b7 reply to {esc(lec.get('reply_to',''))}"
     body = f"""{site_bar("../")}
   {pager(lectures, i)}
   <main id="main" class="lecture-wrap">
@@ -545,7 +582,7 @@ def build_lecture(lectures, i: int) -> str:
     </article>
   </main>
   {pager(lectures, i)}
-  <p class="lecture-foot">{n} \u00b7 {lec['words']:,} words \u00b7 reply to {esc(lec.get("reply_to",""))} \u00b7 <a href="{REPO_BLOB}/{lec['file']}">{esc(lec['file'])}</a></p>
+  <p class="lecture-foot">{foot} \u00b7 <a href="{REPO_BLOB}/{lec['file']}">{esc(lec['file'])}</a></p>
   {site_footer()}
 """
     return page_shell(
@@ -582,9 +619,18 @@ def build_404() -> str:
 
 def main() -> None:
     lectures = []
+    reply_i = 0
     for spec in LECTURES:
         text = (ROOT / spec["file"]).read_text(encoding="utf-8")
         item = dict(spec)
+        item.setdefault("kind", "reply")
+        if item["kind"] == "intro":
+            item["num"] = "0"
+        elif item["kind"] == "coda":
+            item["num"] = "IX"
+        else:
+            item["num"] = ROMAN[reply_i]
+            reply_i += 1
         item["text"] = text
         item["title"] = title_from(text)
         item["words"] = word_count(text)
@@ -611,7 +657,7 @@ def main() -> None:
         for sub in SLIDES_SRC.iterdir():
             if sub.is_dir() and (sub.name == "assets" or sub.name[:2].isdigit()):
                 shutil.copytree(sub, DOCS / "slides" / sub.name)
-    print(f"built {len(lectures)} replies into {DOCS}")
+    print(f"built {len(lectures)} pieces into {DOCS}")
 
 
 if __name__ == "__main__":
