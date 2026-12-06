@@ -92,7 +92,7 @@ warning: declaration uses `sorry`
 'gap_in_zero_add' depends on axioms: [sorryAx]
 ```
 
-Russell's ninth lecture explains `sorry` well: it is implemented by an axiom, `sorryAx`, which asserts that every proposition holds, and the axiom list is how you tell a finished development from a development with holes in it. "A development full of holes compiles," he writes. This is the only gap the book's code leaves open, and it is there on purpose. The last chapter shows the same block again and then fills it. The word is red wherever it appears, including in running text. If you find a `sorry` in a code block that I haven't introduced as a deliberate gap, I've made a mistake.
+Russell's ninth lecture explains `sorry` well: it is implemented by an axiom, `sorryAx`, which asserts that every proposition holds, and the axiom list is how you tell a finished development from a development with holes in it. "A development full of holes compiles," he writes. The kernel itself only checks that the proof term has the claimed type. `#print axioms` is a separate step, which collects the axioms the term depends on. Neither the check nor the list secures anything. This is the only gap the book's code leaves open, and it is there on purpose. The last chapter shows the same block again and then fills it. The word is red wherever it appears, including in running text. If you find a `sorry` in a code block that I haven't introduced as a deliberate gap, I've made a mistake.
 
 ## 5. What was compiled, and what wasn't
 

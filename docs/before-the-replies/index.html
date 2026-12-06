@@ -104,7 +104,7 @@
 </code></pre></div>
 </div>
 
-<p>Russell&rsquo;s ninth lecture explains <code class="err-tok">sorry</code> well: it is implemented by an axiom, <code>sorryAx</code>, which asserts that every proposition holds, and the axiom list is how you tell a finished development from a development with holes in it. &ldquo;A development full of holes compiles,&rdquo; he writes. This is the only gap the book&rsquo;s code leaves open, and it is there on purpose. The last chapter shows the same block again and then fills it. The word is red wherever it appears, including in running text. If you find a <code class="err-tok">sorry</code> in a code block that I haven&rsquo;t introduced as a deliberate gap, I&rsquo;ve made a mistake.</p>
+<p>Russell&rsquo;s ninth lecture explains <code class="err-tok">sorry</code> well: it is implemented by an axiom, <code>sorryAx</code>, which asserts that every proposition holds, and the axiom list is how you tell a finished development from a development with holes in it. &ldquo;A development full of holes compiles,&rdquo; he writes. The kernel itself only checks that the proof term has the claimed type. <code>#print axioms</code> is a separate step, which collects the axioms the term depends on. Neither the check nor the list secures anything. This is the only gap the book&rsquo;s code leaves open, and it is there on purpose. The last chapter shows the same block again and then fills it. The word is red wherever it appears, including in running text. If you find a <code class="err-tok">sorry</code> in a code block that I haven&rsquo;t introduced as a deliberate gap, I&rsquo;ve made a mistake.</p>
 <h2>5. What was compiled, and what wasn&rsquo;t</h2>
 <p>Every Lean block that I say I compiled was compiled against Lean 4.34.1 and Mathlib v4.34.1, the same versions Russell used, by running <code>lake env lean</code> on a file in a project that depends on that Mathlib. Those files are in this repository:</p>
 <ul>
@@ -151,7 +151,7 @@
     <a class="home" href="../">Contents</a>
     <a class="next" href="../what-barbara-shows/"><span class="dir">Next</span><span class="title">What Barbara Shows</span></a>
   </nav>
-  <p class="lecture-foot">Introduction · 2,540 words · Before the replies · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply/blob/main/2026-12-04-before-the-replies.md">2026-12-04-before-the-replies.md</a></p>
+  <p class="lecture-foot">Introduction · 2,575 words · Before the replies · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply/blob/main/2026-12-04-before-the-replies.md">2026-12-04-before-the-replies.md</a></p>
   <footer class="site-footer">
     <p>Ludwig Wittgenstein · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply">Source on GitHub</a></p>
   </footer>

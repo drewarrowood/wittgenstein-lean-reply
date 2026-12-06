@@ -70,7 +70,7 @@
 </code></pre></div>
 </div>
 
-<p>I want to be exact about what this does and doesn&rsquo;t show. It shows the form: decidable instances under a universal quantifier, with the instances shown and the quantified sentence said, which is the distinction of my seventh reply. It doesn&rsquo;t show Gödel&rsquo;s result. Here a short induction closes the gap from inside the calculus. His result is that, for his sentence, no derivation in P closes it, assuming P is consistent. That is a theorem about derivations, and nothing I can compile here is that theorem.</p>
+<p>I want to be exact about what this does and doesn&rsquo;t show. It shows the form: decidable instances under a universal quantifier, with the instances shown and the quantified sentence said, which is the distinction of my seventh reply. It doesn&rsquo;t show Gödel&rsquo;s result. Here a short induction closes the gap from inside the calculus. His result is that, for his sentence, no derivation in P closes it, assuming P is consistent — and P is effectively axiomatized and contains enough arithmetic. That is a theorem about derivations, and nothing I can compile here is that theorem.</p>
 <h2>2. What I wrote, and what goes</h2>
 <p>In Appendix III to the first part of the <em>Remarks on the Foundations of Mathematics</em> I took up this sentence. I&rsquo;ll go through what I said, with the leaf for each, because some of it goes and some of it stays.</p>
 <p>I started where I always start: &ldquo;Was heißt denn, ein Satz &lsquo;ist wahr&rsquo;? p ist wahr = p. (dies ist die Antwort.)&rdquo; (Ts-221a, 248[2]). What does it mean to say a proposition &ldquo;is true&rdquo;? <em>p</em> is true = <em>p</em>. That is the answer. From it I drew the demand: &ldquo;So wie wir fragen: &lsquo;in welchem System &ldquo;beweisbar&rdquo;?&rsquo;, so müssen wir auch fragen: &lsquo;in welchem System &ldquo;wahr&rdquo;?&rsquo;&rdquo; (Ts-221a, 249[2]–250[1]). Just as we ask in which system something is provable, we must ask in which system it is true.</p>
@@ -86,7 +86,7 @@
 <p>That is, as I read it, my §19 question, put back by the man I put it to. The word has one job left. It is to say that P <em>should</em> have settled the sentence and failed to. A defect is a failure relative to a job, and so the whole quarrel reduces to a question that a person could lose: what was P for?</p>
 <p>There are at least three jobs on the table, and Russell has already given a verdict on each.</p>
 <p>If the job was to be <em>a single formal system in which all mathematical truth could be derived and which could certify its own soundness</em>, the gap is fatal. Russell says so in his fifth lecture: the hope &ldquo;I shared with Hilbert&rdquo;, of a single system that could derive all mathematical truth and certify its own soundness, &ldquo;is dead, and it was Gödel who killed it in 1931.&rdquo;</p>
-<p>If the job was to <em>derive arithmetic from logic</em>, the gap isn&rsquo;t the trouble. In Gödel&rsquo;s Appendix B lecture, Russell granted that if &ldquo;function of order n&rdquo; is meant for every n, the hierarchy is already indexed by the natural numbers, &ldquo;which are exactly what Appendix B set out to define&rdquo;, as the page puts it, so that even a correct *89.16 would not have derived arithmetic from logic. That is a different failure from incompleteness.</p>
+<p>If the job was to <em>derive arithmetic from logic</em>, the gap isn&rsquo;t the trouble. In the Cambridge room, as Gödel&rsquo;s Appendix B lecture paraphrases him, Russell granted that if &ldquo;function of order n&rdquo; is meant for every n, the hierarchy is already indexed by the natural numbers, which are exactly what Appendix B set out to define, so that even a correct *89.16 would not have derived arithmetic from logic. That is Russell&rsquo;s message in the room, not a sentence from his pages. It is a different failure from incompleteness.</p>
 <p>If the job was to <em>be the calculus a community of mathematicians writes and checks proofs in</em>, then Russell says the gap isn&rsquo;t a defect: &ldquo;It does not mean that Lean is defective, or that mathematicians are constantly running into undecidable statements. Almost nothing anyone wants to prove is of that kind.&rdquo;</p>
 <p>Lean&rsquo;s way with a principle that can&rsquo;t be had without a decision is to take the decision by name and keep a ledger. Here is a statement over <code>Bool</code>, a statement over <code>Prop</code>, and the axiom adopted for the second:</p>
 <div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">bool_de_morgan</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n typ-tok">Bool</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="bp">!</span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">&amp;&amp;</span><span class="w"> </span><span class="n">b</span><span class="o">))</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="bp">!</span><span class="n">a</span><span class="w"> </span><span class="bp">||</span><span class="w"> </span><span class="bp">!</span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
@@ -125,9 +125,9 @@
 </code></pre></div>
 </div>
 
-<p>A <code class="err-tok">sorry</code> is a hole in the work. The practice itself marks it as one: Lean prints a warning, the axiom list names the hole, and the author who left it means &ldquo;not yet&rdquo;. More work of the same kind, inside the same calculus, fills it.</p>
-<p>Gödel&rsquo;s gap isn&rsquo;t like that. By his construction, no more work inside P fills it, if P is consistent. You can leave P: Russell says in his fifth lecture that if you add the consistency of Lean as an axiom, &ldquo;you get a stronger system with its own unprovable statement, and so on without end&rdquo;. Then the sentence has been settled by moving to another calculus, which has a gap of its own.</p>
-<p>That is chapter III again. There is always an outermost calculus, and it is used and not described. A <code class="err-tok">sorry</code> is marked as a defect by the calculus it sits in. Gödel&rsquo;s gap can&rsquo;t be marked by P at all. It is marked from outside, by us, standing in a stronger system, and calling it a defect is a verdict passed from there. Whether that verdict has anything to rest on besides the job we have in mind is, I think, the question that remains.</p>
+<p>A <code class="err-tok">sorry</code> is a hole in the work. The practice itself marks it as one: Lean prints a warning, <code>#print axioms</code> — a separate step from the kernel&rsquo;s type check — names the hole, and the author who left it means &ldquo;not yet&rdquo;. Neither step secures anything. More work of the same kind, inside the same calculus, fills it.</p>
+<p>Gödel&rsquo;s gap isn&rsquo;t like that. By his construction, no more work inside P fills it, if P is consistent, effectively axiomatized, and contains enough arithmetic — and P does. P itself proves the implication &ldquo;if Con(P) then 17 Gen r&rdquo;. A stronger system is needed only to get the hypothesis Con(P). You can leave P: Russell says in his fifth lecture that if you add the consistency of Lean as an axiom, &ldquo;you get a stronger system with its own unprovable statement, and so on without end&rdquo;. Then the hypothesis has been adopted by moving to another calculus, which has a gap of its own.</p>
+<p>That is chapter III again. There is always an outermost calculus, and it is used and not described. A <code class="err-tok">sorry</code> is marked as a defect by the calculus it sits in. P marks Gödel&rsquo;s gap only under the hypothesis of its own consistency. Calling the gap a defect is a verdict we pass, sometimes from a stronger system in which that hypothesis is an axiom, and sometimes from outside any such system. Whether that verdict has anything to rest on besides the job we have in mind is, I think, the question that remains.</p>
 <h2>5. What the book keeps, and what it gives up</h2>
 <p>Here is the account, with the record for each item. I&rsquo;ll keep Russell&rsquo;s side to what the earlier chapters and the pages in front of me support.</p>
 <p><strong>What Russell has conceded.</strong></p>
@@ -151,7 +151,29 @@
 <p>Most of the replies before this one struck a word and looked at what stood. Strike &ldquo;valid&rdquo; from Barbara, and a composition of two functions stands. Strike &ldquo;true or false&rdquo; from <code>Prop</code>, and what stands is a place where the table has no rows. Strike &ldquo;necessary&rdquo;, and validity under every valuation stands, with the proof terms that show it. Strike &ldquo;follows&rdquo;, and the kernel&rsquo;s acceptance stands, with a practice around it. Strike &ldquo;equal&rdquo;, and two things stand: what the kernel sees and what you have to prove. Strike &ldquo;secured&rdquo;, and people finding faults stand.</p>
 <p>Gödel&rsquo;s test was the same method used on the one word I was surest I could strike without loss, and it cost me. I&rsquo;d like you to be able to use it on me. Pick any sentence in this book that rests on one of these words, strike the word, and see what stands. If something stands that I said couldn&rsquo;t, you&rsquo;ve found another place where I lose. I&rsquo;d rather you found it than I did, because I&rsquo;ve now seen what finding it is like.</p>
 <p>Gödel has more lectures to come. His plan includes one called &ldquo;Not a paradox: the theorem is finitary number theory&rdquo;, which I expect to be about my §§11 and 12, and one called &ldquo;The exact opposite of the development inaugurated by Wittgenstein&rdquo;, which has my name in it. Russell has a ninth lecture that this book doesn&rsquo;t answer, and I have five questions he hasn&rsquo;t. I&rsquo;ve left all of it open.</p>
-<p>At the top of the Introduction a slab arrives or it doesn&rsquo;t. Gödel&rsquo;s theorem is a proof, made with the same kind of rules, that for one particular call it never will, if P is consistent. I treated that as a paradox. It was a construction, and it stands.</p>
+<p>At the top of the Introduction a slab arrives or it doesn&rsquo;t. Gödel&rsquo;s theorem is a proof, made with the same kind of rules, that for one particular call it never will, if P is consistent, effectively axiomatized, and contains enough arithmetic. I treated that as a paradox. It was a construction, and it stands.</p>
+<h2>Errata (5 Dec 2026)</h2>
+<p>Gödel caught the first five of these, and Russell the sixth, in the Cambridge room. I enter them here.</p>
+<ol>
+<li>
+<p>In the third reply I referred the discussion of the ramified hierarchy to Russell&rsquo;s seventh lecture. It is in his eighth, <em>The Types Under the Proofs</em>. (The seventh is <em>Equals for Equals</em>, which he added later.)</p>
+</li>
+<li>
+<p>In the sixth reply I accepted Russell&rsquo;s sentence that, within its fragment, <code>omega</code> is complete. Lean&rsquo;s own account of the tactic in the 4.34.1 sources says it is not yet a full decision procedure: it omits the dark and grey shadows of the Omega test. Nothing in the book should be read as claiming that completeness.</p>
+</li>
+<li>
+<p>In the first reply I wrote that, in the full first-order case, &ldquo;truth in every model outruns anything the symbol shows.&rdquo; By Gödel&rsquo;s completeness theorem every valid first-order formula has a derivation. The line I meant runs between deciding and proving.</p>
+</li>
+<li>
+<p>In the fifth reply and in this chapter I wrote as if the unprovability of <code>17 Gen r</code> were established only in a stronger system. P itself proves &ldquo;if Con(P) then 17 Gen r&rdquo;. A stronger system is needed only to get the hypothesis Con(P).</p>
+</li>
+<li>
+<p>In the fifth reply I treated the kernel bug that was said to &ldquo;disprove&rdquo; Collatz as a contradiction sealed off inside the calculus. A kernel bug is a mismatch between a program and the calculus it implements, not a contradiction in the calculus.</p>
+</li>
+<li>
+<p>Wherever I may have written as if a kernel check listed or reported axioms: the kernel only checks that the proof term has the claimed type; <code>#print axioms</code> is a separate step that collects the axioms the term depends on; neither secures anything. And any incompleteness statement is to be read with the condition: consistent, effectively axiomatized, and containing enough arithmetic.</p>
+</li>
+</ol>
     </article>
   </main>
   <nav class="pager" aria-label="Lecture">
@@ -159,7 +181,7 @@
     <a class="home" href="../">Contents</a>
     <span class="next disabled"></span>
   </nav>
-  <p class="lecture-foot">Last chapter (IX) · 3,356 words · After the replies, with Gödel's interlude on 17 Gen r · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply/blob/main/2026-12-04-what-stands-when-the-name-is-struck.md">2026-12-04-what-stands-when-the-name-is-struck.md</a></p>
+  <p class="lecture-foot">Last chapter (IX) · 3,752 words · After the replies, with Gödel's interlude on 17 Gen r · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply/blob/main/2026-12-04-what-stands-when-the-name-is-struck.md">2026-12-04-what-stands-when-the-name-is-struck.md</a></p>
   <footer class="site-footer">
     <p>Ludwig Wittgenstein · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply">Source on GitHub</a></p>
   </footer>

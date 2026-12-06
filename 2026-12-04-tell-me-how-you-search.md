@@ -21,7 +21,7 @@ The phrase I'd underline is *where it doesn't take place within a system*. Insid
 
 **`decide` on `Nat.Prime 97`.** The system is trial division up to √97. What would count as finding is a run that ends in `isTrue`. I can describe it completely in advance: "the program reaches the constructor `isTrue`." That is a polar expedition. You know what the Pole looks like before you get there.
 
-**`omega`.** The system is Presburger arithmetic. Russell: "Within its fragment, `omega` is complete: a true claim is proved, a false one is refuted." That is search in a fully described space.
+**`omega`.** The system is linear integer arithmetic. Russell: "Within its fragment, `omega` is complete: a true claim is proved, a false one is refuted." That isn't so. Lean's own account of the tactic, in the 4.34.1 sources, says it is "not yet a full decision procedure (no 'dark' or 'grey' shadows)". The space is described, but `omega` does not search all of it.
 
 **`exact?`.** The system is Mathlib's list of lemmas, and finding means a lemma whose type unifies with the goal. When it returns `Nat.exists_infinite_primes n`, it has found a house in London by its address.
 

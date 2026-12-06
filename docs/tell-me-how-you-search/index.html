@@ -43,7 +43,7 @@
 <p>In English: when I look for something, I mean the North Pole or a house in London, I can describe completely what I am looking for before I have found it, or found that it isn&rsquo;t there. Whereas in the case of &ldquo;searching&rdquo; in mathematics, <em>where it doesn&rsquo;t take place within a system</em>, I can&rsquo;t describe what I am looking for, or can only seem to. For if I could describe it in every detail, I would already have it.</p>
 <p>The phrase I&rsquo;d underline is <em>where it doesn&rsquo;t take place within a system</em>. Inside a system there is genuine search: an enumerable space, and a description of what would count as finding. That is exactly the situation of every tool in Russell&rsquo;s sections 2 to 5.</p>
 <p><strong><code>decide</code> on <code>Nat.Prime 97</code>.</strong> The system is trial division up to √97. What would count as finding is a run that ends in <code>isTrue</code>. I can describe it completely in advance: &ldquo;the program reaches the constructor <code>isTrue</code>.&rdquo; That is a polar expedition. You know what the Pole looks like before you get there.</p>
-<p><strong><code>omega</code>.</strong> The system is Presburger arithmetic. Russell: &ldquo;Within its fragment, <code>omega</code> is complete: a true claim is proved, a false one is refuted.&rdquo; That is search in a fully described space.</p>
+<p><strong><code>omega</code>.</strong> The system is linear integer arithmetic. Russell: &ldquo;Within its fragment, <code>omega</code> is complete: a true claim is proved, a false one is refuted.&rdquo; That isn&rsquo;t so. Lean&rsquo;s own account of the tactic, in the 4.34.1 sources, says it is &ldquo;not yet a full decision procedure (no &lsquo;dark&rsquo; or &lsquo;grey&rsquo; shadows)&rdquo;. The space is described, but <code>omega</code> does not search all of it.</p>
 <p><strong><code>exact?</code>.</strong> The system is Mathlib&rsquo;s list of lemmas, and finding means a lemma whose type unifies with the goal. When it returns <code>Nat.exists_infinite_primes n</code>, it has found a house in London by its address.</p>
 <p><strong><code>aesop</code>.</strong> The system is a set of rules with priorities and a best-first queue.</p>
 <p>In every case the space is given, and so is the criterion of success. These are searches in the full sense, and my 1933 remark has nothing against them. &ldquo;Wo man fragen kann, kann man auch suchen&rdquo; (Ts-213, 638r[2]): where you can ask, you can search. In each of these systems the question has the form &ldquo;is there a path from here to no goals?&rdquo;, and the search walks the paths.</p>
@@ -121,7 +121,7 @@
     <a class="home" href="../">Contents</a>
     <a class="next" href="../what-the-sign-shows/"><span class="dir">Next</span><span class="title">What the Sign Shows</span></a>
   </nav>
-  <p class="lecture-foot">Reply VI of VIII · 3,869 words · reply to Two Ways to Look for a Proof · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply/blob/main/2026-12-04-tell-me-how-you-search.md">2026-12-04-tell-me-how-you-search.md</a></p>
+  <p class="lecture-foot">Reply VI of VIII · 3,901 words · reply to Two Ways to Look for a Proof · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply/blob/main/2026-12-04-tell-me-how-you-search.md">2026-12-04-tell-me-how-you-search.md</a></p>
   <footer class="site-footer">
     <p>Ludwig Wittgenstein · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply">Source on GitHub</a></p>
   </footer>

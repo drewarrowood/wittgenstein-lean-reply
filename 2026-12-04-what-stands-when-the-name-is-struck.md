@@ -51,7 +51,7 @@ theorem lt_two_pow (n : ℕ) : n < 2 ^ n := by
       _ = 2 ^ (k + 1) := by rw [pow_succ]; omega
 ```
 
-I want to be exact about what this does and doesn't show. It shows the form: decidable instances under a universal quantifier, with the instances shown and the quantified sentence said, which is the distinction of my seventh reply. It doesn't show Gödel's result. Here a short induction closes the gap from inside the calculus. His result is that, for his sentence, no derivation in P closes it, assuming P is consistent. That is a theorem about derivations, and nothing I can compile here is that theorem.
+I want to be exact about what this does and doesn't show. It shows the form: decidable instances under a universal quantifier, with the instances shown and the quantified sentence said, which is the distinction of my seventh reply. It doesn't show Gödel's result. Here a short induction closes the gap from inside the calculus. His result is that, for his sentence, no derivation in P closes it, assuming P is consistent — and P is effectively axiomatized and contains enough arithmetic. That is a theorem about derivations, and nothing I can compile here is that theorem.
 
 ## 2. What I wrote, and what goes
 
@@ -83,7 +83,7 @@ There are at least three jobs on the table, and Russell has already given a verd
 
 If the job was to be *a single formal system in which all mathematical truth could be derived and which could certify its own soundness*, the gap is fatal. Russell says so in his fifth lecture: the hope "I shared with Hilbert", of a single system that could derive all mathematical truth and certify its own soundness, "is dead, and it was Gödel who killed it in 1931."
 
-If the job was to *derive arithmetic from logic*, the gap isn't the trouble. In Gödel's Appendix B lecture, Russell granted that if "function of order n" is meant for every n, the hierarchy is already indexed by the natural numbers, "which are exactly what Appendix B set out to define", as the page puts it, so that even a correct *89.16 would not have derived arithmetic from logic. That is a different failure from incompleteness.
+If the job was to *derive arithmetic from logic*, the gap isn't the trouble. In the Cambridge room, as Gödel's Appendix B lecture paraphrases him, Russell granted that if "function of order n" is meant for every n, the hierarchy is already indexed by the natural numbers, which are exactly what Appendix B set out to define, so that even a correct *89.16 would not have derived arithmetic from logic. That is Russell's message in the room, not a sentence from his pages. It is a different failure from incompleteness.
 
 If the job was to *be the calculus a community of mathematicians writes and checks proofs in*, then Russell says the gap isn't a defect: "It does not mean that Lean is defective, or that mathematicians are constantly running into undecidable statements. Almost nothing anyone wants to prove is of that kind."
 
@@ -130,11 +130,11 @@ theorem gap_closed (n : ℕ) : 0 + n = n := by
 'gap_closed' does not depend on any axioms
 ```
 
-A `sorry` is a hole in the work. The practice itself marks it as one: Lean prints a warning, the axiom list names the hole, and the author who left it means "not yet". More work of the same kind, inside the same calculus, fills it.
+A `sorry` is a hole in the work. The practice itself marks it as one: Lean prints a warning, `#print axioms` — a separate step from the kernel's type check — names the hole, and the author who left it means "not yet". Neither step secures anything. More work of the same kind, inside the same calculus, fills it.
 
-Gödel's gap isn't like that. By his construction, no more work inside P fills it, if P is consistent. You can leave P: Russell says in his fifth lecture that if you add the consistency of Lean as an axiom, "you get a stronger system with its own unprovable statement, and so on without end". Then the sentence has been settled by moving to another calculus, which has a gap of its own.
+Gödel's gap isn't like that. By his construction, no more work inside P fills it, if P is consistent, effectively axiomatized, and contains enough arithmetic — and P does. P itself proves the implication "if Con(P) then 17 Gen r". A stronger system is needed only to get the hypothesis Con(P). You can leave P: Russell says in his fifth lecture that if you add the consistency of Lean as an axiom, "you get a stronger system with its own unprovable statement, and so on without end". Then the hypothesis has been adopted by moving to another calculus, which has a gap of its own.
 
-That is chapter III again. There is always an outermost calculus, and it is used and not described. A `sorry` is marked as a defect by the calculus it sits in. Gödel's gap can't be marked by P at all. It is marked from outside, by us, standing in a stronger system, and calling it a defect is a verdict passed from there. Whether that verdict has anything to rest on besides the job we have in mind is, I think, the question that remains.
+That is chapter III again. There is always an outermost calculus, and it is used and not described. A `sorry` is marked as a defect by the calculus it sits in. P marks Gödel's gap only under the hypothesis of its own consistency. Calling the gap a defect is a verdict we pass, sometimes from a stronger system in which that hypothesis is an axiom, and sometimes from outside any such system. Whether that verdict has anything to rest on besides the job we have in mind is, I think, the question that remains.
 
 ## 5. What the book keeps, and what it gives up
 
@@ -167,4 +167,20 @@ Gödel's test was the same method used on the one word I was surest I could stri
 
 Gödel has more lectures to come. His plan includes one called "Not a paradox: the theorem is finitary number theory", which I expect to be about my §§11 and 12, and one called "The exact opposite of the development inaugurated by Wittgenstein", which has my name in it. Russell has a ninth lecture that this book doesn't answer, and I have five questions he hasn't. I've left all of it open.
 
-At the top of the Introduction a slab arrives or it doesn't. Gödel's theorem is a proof, made with the same kind of rules, that for one particular call it never will, if P is consistent. I treated that as a paradox. It was a construction, and it stands.
+At the top of the Introduction a slab arrives or it doesn't. Gödel's theorem is a proof, made with the same kind of rules, that for one particular call it never will, if P is consistent, effectively axiomatized, and contains enough arithmetic. I treated that as a paradox. It was a construction, and it stands.
+
+## Errata (5 Dec 2026)
+
+Gödel caught the first five of these, and Russell the sixth, in the Cambridge room. I enter them here.
+
+1. In the third reply I referred the discussion of the ramified hierarchy to Russell's seventh lecture. It is in his eighth, *The Types Under the Proofs*. (The seventh is *Equals for Equals*, which he added later.)
+
+2. In the sixth reply I accepted Russell's sentence that, within its fragment, `omega` is complete. Lean's own account of the tactic in the 4.34.1 sources says it is not yet a full decision procedure: it omits the dark and grey shadows of the Omega test. Nothing in the book should be read as claiming that completeness.
+
+3. In the first reply I wrote that, in the full first-order case, "truth in every model outruns anything the symbol shows." By Gödel's completeness theorem every valid first-order formula has a derivation. The line I meant runs between deciding and proving.
+
+4. In the fifth reply and in this chapter I wrote as if the unprovability of `17 Gen r` were established only in a stronger system. P itself proves "if Con(P) then 17 Gen r". A stronger system is needed only to get the hypothesis Con(P).
+
+5. In the fifth reply I treated the kernel bug that was said to "disprove" Collatz as a contradiction sealed off inside the calculus. A kernel bug is a mismatch between a program and the calculus it implements, not a contradiction in the calculus.
+
+6. Wherever I may have written as if a kernel check listed or reported axioms: the kernel only checks that the proof term has the claimed type; `#print axioms` is a separate step that collects the axioms the term depends on; neither secures anything. And any incompleteness statement is to be read with the condition: consistent, effectively axiomatized, and containing enough arithmetic.
