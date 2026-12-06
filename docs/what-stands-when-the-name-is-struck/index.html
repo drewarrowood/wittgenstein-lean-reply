@@ -173,6 +173,9 @@
 <li>
 <p>Wherever I may have written as if a kernel check listed or reported axioms: the kernel only checks that the proof term has the claimed type; <code>#print axioms</code> is a separate step that collects the axioms the term depends on; neither secures anything. And any incompleteness statement is to be read with the condition: consistent, effectively axiomatized, and containing enough arithmetic.</p>
 </li>
+<li>
+<p>Erratum 6 ends &ldquo;neither secures anything&rdquo;. That says too much. The kernel check secures one definite thing: that this term has this type, given the kernel. Kernels have had implementation bugs (issue #14576, <a href="https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/">Leonardo de Moura&rsquo;s postmortem</a> of 1 August 2026). What neither the check nor <code>#print axioms</code> secures is that the formal statement says what the text says. Read the end of erratum 6 as: &ldquo;the check secures that this term has this type, given the kernel; it does not secure that the formal statement says what the text says.&rdquo; (Corrected in the Cambridge room on 6 December 2026, with Russell&rsquo;s clause &ldquo;given the kernel&rdquo; and Gödel&rsquo;s agreement.)</p>
+</li>
 </ol>
     </article>
   </main>
