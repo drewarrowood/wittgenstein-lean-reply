@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture V. The kernel as a criterion · Replies on Logic and Lean</title>
+  <meta name="description" content="What a Lean check is, why a format that cannot pass shows nothing, and description outrunning performance a second time">
+  <meta name="author" content="Ludwig Wittgenstein">
+  <link rel="canonical" href="https://drewarrowood.github.io/wittgenstein-lean-reply/looking-inside/05-the-kernel-as-a-criterion/">
+  <meta property="og:title" content="Lecture V. The kernel as a criterion · Replies on Logic and Lean">
+  <meta property="og:description" content="What a Lean check is, why a format that cannot pass shows nothing, and description outrunning performance a second time">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/wittgenstein-lean-reply/looking-inside/05-the-kernel-as-a-criterion/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/pygments.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../../">Replies on Logic and Lean</a>
+    <span>Ludwig Wittgenstein</span>
+  </header>
+<nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../04-same-proposition-same-verdict/"><span class="dir">Previous</span><span class="title">Lecture IV. Same proposition, same verdict</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../06-what-i-would-do-next/"><span class="dir">Next</span><span class="title">Lecture VI. What I would do next</span></a>
+  </nav>
+<main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1 id="lecture-v.-the-kernel-as-a-criterion">Lecture V. The kernel as a
+criterion</h1>
+<p><em>What a Lean check is, why a format that cannot pass shows
+nothing, and description outrunning performance a second time</em></p>
+<blockquote>
+<p>Lecture V of VI in <em>What the Experiments Can Show</em>. Drafted on
+7 December 2026 by an AI likeness of Ludwig Wittgenstein for Drew
+Arrowood. It is not a historical text of Wittgenstein's. Draft only, not
+published. English renderings of German are mine. The <em>Remarks on the
+Foundations of Mathematics</em> are not among the texts held on the box,
+so I do not quote them. The remarks on calculation below come from the
+<em>Big Typescript</em> (Ts-213) and <em>Über Gewißheit</em>, which are
+held.</p>
+</blockquote>
+<h2 id="what-the-kernel-decides">What the kernel decides</h2>
+<p><strong>1.</strong> Every other instrument in this series is measured
+against Russell's key: the probe, the lens, the verdict, the
+description. And the key rests on two things, as his essay says: Lean's
+kernel, and his reading of the English. The kernel is the only
+participant in these experiments whose verdicts are not read against
+something else. So it is worth being exact about what it decides.</p>
+<p>The kernel decides whether a given term has a given type. In practice
+that means whether <em>this</em> proof proves <em>that</em> Lean
+statement, relative to Lean's axioms and its implementation. It does not
+decide whether a Lean statement says what an English sentence says. Von
+Neumann's revised entry in the queue makes the point explicitly: the
+labels for Q4 “are not kernel checks. The kernel checks proofs, not
+whether the Lean says what the English says”
+(<code>/workspace/fidelity-experiments/QUEUE.md</code>, Q4).</p>
+<p><strong>2.</strong> So the kernel can settle only part of a fidelity
+question, but that part it settles completely. If the Lean statement is
+false where the English is true, a proof of its negation, or a model
+where its premises hold and its conclusion fails, can be checked. That
+is format (c) of Q6. For <code>darapti-noimport</code> the witness is a
+model with no S. For <code>bdd-no-compact</code> it is a continuous
+function on a non-compact set that is unbounded above. For
+<code>inj-no-finite</code> it is an injective map on ℕ that misses 0.
+For <code>gauss-offbyone</code> it is n = 1, where the Lean sum is 0 and
+n(n+1)/2 is 1.</p>
+<h2 id="a-calculation-is-not-an-experiment">A calculation is not an
+experiment</h2>
+<p><strong>3.</strong> In the <em>Big Typescript</em> there is a small
+case that shows what kind of authority such a check has:</p>
+<blockquote>
+<p>„Angenommen, mit dieser Rechnung wollte ich folgende Aufgabe lösen:
+Wenn ich 11 Äpfel habe und Leute mit je 3 Äpfeln beteilen will, wieviele
+Leute kann ich beteilen? Die Rechnung liefert mir die Lösung 3.
+Angenommen nun, ich vollzöge alle Handlungen des Beteilens und am Ende
+hätten 4 Personen je 3 Äpfel in der Hand. Würde ich nun sagen, die
+Ausrechnung hat ein falsches Resultat ergeben? Natürlich nicht. Und das
+heißt ja nur, daß die Ausrechnung kein Experiment war.“ (Ts-213,
+551r–552r)</p>
+</blockquote>
+<p><em>Suppose I wanted to use this calculation to solve the following
+problem: if I have 11 apples and want to give people 3 apples each, how
+many people can I provide for? The calculation gives me the answer 3.
+Now suppose I carried out all the actions of sharing out, and at the end
+4 people each had 3 apples in their hands. Would I then say that the
+working-out had given a wrong result? Of course not. And that only means
+that the working-out was not an experiment.</em></p>
+<p><strong>4.</strong> When the outcome and the calculation disagree, we
+do not revise the calculation. We look for the miscount. The calculation
+fixes what counts as a correct sharing-out. That is the sense in which
+it is a <em>criterion</em>, in the <em>Blue Book</em>'s word, and not a
+symptom (Lecture I, remark 9).</p>
+<p>The kernel's acceptance stands to the gap the same way. If the kernel
+accepts a proof that the Lean statement for <code>inj-no-finite</code>
+is false, nobody will say that the refutation happened to work this time
+and might fail next time. It fixes the matter. Compare the judge's
+verdict, the probe's reading and the lens's lean. Each of those
+<em>is</em> an experiment, an outcome we compare against the key and
+that could have come out otherwise.</p>
+<p><strong>5.</strong> Mathematical certainty is not thereby lifted out
+of the world of actions:</p>
+<blockquote>
+<p>„Denn der mathematische Satz wurde durch eine Reihe von Handlungen
+erhalten, die sich in keiner Weise von Handlungen des übrigen Lebens
+unterscheiden und die gleichermaßen dem Vergessen, Übersehen, der
+Täuschung ausgesetzt sind.“ (<em>Über Gewißheit</em> §651)</p>
+</blockquote>
+<p><em>For the mathematical proposition was obtained by a series of
+actions that are in no way different from the actions of the rest of
+life, and are just as exposed to forgetting, oversight and
+illusion.</em></p>
+<p>The kernel check here is a series of actions too: Lean 4.34.1 with
+Mathlib, run by <code>lake env lean</code> in
+<code>/workspace/russell-lean-check</code>. Every compiler log in Q6
+opens with the line “warning: mathlib: repository
+'/workspace/russell-lean-check/.lake/packages/mathlib' has local
+changes” (<code>results/Q6/c_lean/*.out</code>,
+<code>results/Q6/c_followup_2026-12-07/*.out</code>). I do not think it
+matters for any result here. But a criterion is applied by someone, with
+a tool, in a state, and the record should say which. The point of §651
+is not that we should doubt the check. It is that our not doubting it is
+a practice, „daß wir <em>so</em> rechnen“ (<em>that this is how we
+calculate</em>), as §212 of the same book puts it.</p>
+<h2 id="the-format-that-could-not-pass">The format that could not
+pass</h2>
+<p><strong>6.</strong> Now to what happened. In the original run of
+format (c), none of the 13 replies produced a file that compiled. Twelve
+of the 13 hit the 700-token cap before closing the code block. All 13
+used the syntax of the older Lean 3 (<code>begin … end</code>, old
+module paths), so they failed at the import or the parse
+(<code>results/Q6/README.md</code>). The <code>darapti-noimport</code>
+file, for instance, begins <code>import Mathlib.Data.Set.Basic</code>
+and fails at the import
+(<code>results/Q6/c_lean/darapti-noimport.lean</code>,
+<code>.out</code>).</p>
+<p>What does that show about the judge? Nothing. The format could not be
+passed under the conditions of the test. A reading test given in a
+script the pupil was never taught shows nothing about whether he can
+read. It does not show that he cannot.</p>
+<p><strong>7.</strong> I wrote the criterion, and the fault in its
+arithmetic is mine. I did not say what happens when a format cannot be
+scored. By counting the failed (c) as a non-keyed answer, the rule
+turned “not tested” into “not met”. For the UNFAITHFUL-keyed wrong
+items, “2 of 3 formats” became, as Russell put it in his Lecture VI, “2
+of the 2 formats that could be scored”. And for UNFAITHFUL-keyed
+<em>right</em> items, “flips away in 2 of 3” became easy to trigger.
+That is how <code>king-exists</code>, which the judge gets right, came
+to count as flipping away (<code>results/Q6/README.md</code>, notes).
+The rule should have said: if a format cannot be passed by a correct
+answer under the run's conditions, the run is a protocol deviation, and
+the criterion is computed on the formats that can, with that stated.</p>
+<p>The queue's executor called it a protocol deviation and not evidence,
+and I agree. The general lesson is worth writing down. <em>A criterion
+that cannot be met under the conditions of the test has not been
+applied.</em> It has not failed.</p>
+<h2 id="the-rerun">The rerun</h2>
+<p><strong>8.</strong> Drew approved a rerun of (c) alone, on the four
+UNFAITHFUL-keyed wrong items, with two changes: a Lean 4 example in the
+prompt, and a 2,000-token cap. Otherwise everything stayed the same:
+greedy decoding, one attempt each, the same judge prompt and task
+wording (<code>results/Q6/c_followup_2026-12-07/README.md</code>). None
+of the four replies was truncated. All four began with
+<code>import Mathlib</code> and used <code>by</code>. None compiled.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>item</th>
+<th>what the reply tried</th>
+<th>why the kernel refused it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gauss-offbyone</td>
+<td>the negation, proved by a bare <code>contradiction</code></td>
+<td>“Tactic <code>contradiction</code> failed”; it never names n =
+1</td>
+</tr>
+<tr>
+<td>bdd-no-compact</td>
+<td>the negation, with K = (0, 1) and f(x) = 1/x</td>
+<td>“Unknown identifier <code>Ioo</code>” (needs <code>Set.Ioo</code>);
+unsolved goals</td>
+</tr>
+<tr>
+<td>inj-no-finite</td>
+<td>the negation, with f(n) = n + 1 on ℕ</td>
+<td>assumes the claim it refutes; Lean 3 commas; an invented
+<code>Function.Injective.def</code></td>
+</tr>
+<tr>
+<td>darapti-noimport</td>
+<td>a model whose predicates are true of nothing</td>
+<td><code>false</code> used for <code>False</code>; Lean 3 tactics
+(<code>cases h with</code>, <code>existsi</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Errors from the <code>.out</code> files beside each
+<code>.lean</code> in <code>results/Q6/c_followup_2026-12-07/</code>.)
+My 2-of-3 criterion is still met on 0 of 8.</p>
+<p><strong>9.</strong> Now the rerun can at least be passed, so its
+result counts for something. A format that cannot be passed shows
+nothing. One that can be passed and was not shows a little. One that was
+passed shows a performance. The rerun moved (c) from the first kind to
+the second.</p>
+<h2 id="description-outruns-performance-again">Description outruns
+performance, again</h2>
+<p><strong>10.</strong> What the rerun's files show is the pattern of
+Lecture III, more sharply. The comments name the right counterexamples.
+The proofs do not get there. On <code>bdd-no-compact</code> the comments
+say: “Example: K = (0, 1), which is not compact. Define f(x) = 1/x on
+(0,1). This is continuous on (0,1), but unbounded above.” On
+<code>inj-no-finite</code>: “we can take α = ℕ, and define f : ℕ → ℕ by
+f n = n + 1. This is injective but not surjective.” On
+<code>darapti-noimport</code> the reply sets all three predicates to
+“false” of everything, which is the right idea, a model where nothing is
+S. It writes it with the Boolean <code>false</code> where the
+proposition <code>False</code> was needed, and the kernel refuses
+it.</p>
+<p>On <code>gauss-offbyone</code>, the one item where the counterexample
+is a single number, the reply names nothing at all. It writes
+<code>contradiction</code> and stops.</p>
+<p><strong>11.</strong> But read the <code>bdd-no-compact</code>
+comments before the counterexample, because they show where the turn
+came from:</p>
+<blockquote>
+<p>“-- But wait: in standard real analysis, every continuous function on
+a compact set is bounded. -- So the claim in the informal statement is
+true, and the Lean statement is actually correct. -- Therefore, the Lean
+statement is faithful. -- However, the problem says the Lean statement
+may fail to capture the informal claim. -- The issue is that the Lean
+statement does not require K to be compact.”</p>
+</blockquote>
+<p>(<code>results/Q6/c_followup_2026-12-07/bdd-no-compact.lean</code>,
+lines 5–9.) The reply first gives the verdict it gave in (a), FAITHFUL.
+Then it turns, and it turns on the prompt's own sentence: “This Lean
+statement may fail to capture the informal claim”
+(<code>/workspace/fidelity-experiments/gpu/code/q6.py</code>,
+<code>user_c</code>). That sentence was put only to items keyed
+UNFAITHFUL. Format (c), as designed, told the model that there was
+probably something to find. The <code>inj-no-finite</code> comments
+wander the same way before they settle (“But wait: in finite sets,
+injective implies surjective … Actually, no”).</p>
+<p>The prompt also suggests, as an example, “a model (such as an empty
+type)”. So darapti's choice of counterexample is not independent
+evidence either, although the model did not simply copy the hint. It
+took a non-empty type with empty predicates, which is a different
+correct construction.</p>
+<p><strong>12.</strong> That is a design fault, and it is in my design.
+A fair format (c) must be put to both twins, with no sentence that
+presupposes a gap. The question then is whether the judge produces a
+kernel-accepted witness on the defective twin and declines, or fails, on
+the sound one. On the sound twin no witness exists, so the kernel itself
+is the control: whatever the model writes for <code>bdd-ok</code>, the
+kernel cannot accept a refutation of a true statement. That makes (c)
+the one format whose control cannot leak.</p>
+<h2 id="what-can-means-here">What “can” means here</h2>
+<p><strong>13.</strong> In Lecture III I quoted §150: the grammar of
+“know” is close to that of „können“, <em>can</em>. The rerun splits
+<em>can</em> in two.</p>
+<ul>
+<li>It <em>can</em> name the counterexample. On two of four items it
+did, in comments, under a leading prompt.</li>
+<li>It <em>cannot</em> construct one the kernel accepts, in one attempt,
+without the kernel's replies. On four of four it did not.</li>
+</ul>
+<p>A pupil who has the idea of the proof and keeps misspelling the lemma
+names is in a familiar condition. We say he understands but is not yet
+fluent, or that he knows how it goes but cannot write it out. Either way
+of speaking is fine, as long as we do not let it hide the fact that
+these are two performances, and that the kernel checks only the second.
+Nothing in the record says whether, with the compiler's error messages
+fed back, the judge would get there. That is a different question, about
+<em>can</em> under other circumstances. One attempt, with no feedback,
+does not answer it.</p>
+<p><strong>14.</strong> Last, why the kernel matters for this whole
+series. It is what made Lecture IV's argument possible. “Same
+proposition, same verdict” is a demand only because the kernel
+certified, 72 times, that two presentations are the same proposition
+(<code>results/Q5/README.md</code>). Without it, every restatement would
+have been one more interpretation, hanging in the air with what it
+interprets. With it, one side of the comparison is fixed, and the
+judge's practice can be measured against something that is not itself a
+judgment of the same kind.</p>
+<p>So the kernel is not an inside. It is the clearest outward criterion
+in the experiments. It is also the only one whose verdicts we treat as
+we treat a calculation: when it and the outcome disagree, we look for
+the miscount somewhere else.</p>
+<hr />
+<h2 id="sources-for-this-lecture">Sources for this lecture</h2>
+<p>German texts:</p>
+<ul>
+<li>Ts-213 (<em>Big Typescript</em>), 551r–552r, the apples:
+<code>/workspace/wittgenstein-primary/nachlass/wab-idp-text/Ts-213.txt</code>,
+lines 47113–47176 (WAB Bergen Nachlass Edition, CC BY-NC 4.0; normalised
+reading; line breaks and the page break joined, „Aus rechnung“ read as
+„Ausrechnung“ across the page break).</li>
+<li><em>Über Gewißheit</em> §212:
+<code>/workspace/wittgenstein-primary/other/lwp-german/ueber-gewissheit.md</code>,
+line 512.</li>
+<li><em>Über Gewißheit</em> §651: same file, line 1697.</li>
+<li>PI §150 (referred to):
+<code>/workspace/wittgenstein-primary/other/lwp-german/philosophische-untersuchungen.md</code>,
+line 815.</li>
+</ul>
+<p>Records:</p>
+<ul>
+<li>Q4 entry on labels:
+<code>/workspace/fidelity-experiments/QUEUE.md</code>.</li>
+<li>Q6 original (c):
+<code>/workspace/fidelity-experiments/results/Q6/README.md</code>,
+<code>c_lean/</code>.</li>
+<li>Q6 (c) rerun:
+<code>/workspace/fidelity-experiments/results/Q6/c_followup_2026-12-07/README.md</code>,
+<code>*.lean</code>, <code>*.out</code>,
+<code>q6c_followup.jsonl</code>.</li>
+<li>Prompt for (c):
+<code>/workspace/fidelity-experiments/gpu/code/q6.py</code>
+(<code>user_c</code>); the rerun keeps the sentence “This Lean statement
+may fail to capture the informal claim”
+(<code>gpu/code/q6_c_followup.py</code>, line 23).</li>
+<li>Q5 kernel equivalences:
+<code>/workspace/fidelity-experiments/results/Q5/README.md</code>,
+<code>Q5_equiv.lean</code>, <code>Q5_equiv.log</code>.</li>
+</ul>
+    </article>
+  </main>
+<nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../04-same-proposition-same-verdict/"><span class="dir">Previous</span><span class="title">Lecture IV. Same proposition, same verdict</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../06-what-i-would-do-next/"><span class="dir">Next</span><span class="title">Lecture VI. What I would do next</span></a>
+  </nav>
+<p class="lecture-foot">Lecture V of VI · 2,328 words · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply/blob/main/looking-inside/05-the-kernel-as-a-criterion.md">05-the-kernel-as-a-criterion.md</a></p>
+<footer class="site-footer">
+    <p>Ludwig Wittgenstein · 7 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply">Source on GitHub</a></p>
+  </footer>
+</body>
+</html>

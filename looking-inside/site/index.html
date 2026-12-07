@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the Experiments Can Show · What the Experiments Can Show</title>
+<style>
+:root { --fg:#1d1d1f; --muted:#5a5a60; --rule:#d8d8dc; --accent:#3b4f7a; --bg:#fdfdfb; --code:#f3f3ef; }
+html { background: var(--bg); }
+body { color: var(--fg); font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; line-height: 1.62; max-width: 44rem; margin: 2.5rem auto 4rem; padding: 0 1.2rem; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .3rem; font-weight: normal; }
+h1 + p em { color: var(--muted); }
+h2 { font-size: 1.25rem; margin: 2.2rem 0 .6rem; font-weight: normal; border-bottom: 1px solid var(--rule); padding-bottom: .2rem; }
+a { color: var(--accent); }
+blockquote { margin: 1rem 0; padding: .1rem 1rem; border-left: 3px solid var(--rule); color: #2c2c30; }
+body > blockquote:first-of-type { font-size: .92rem; color: var(--muted); border-left-color: var(--accent); }
+code { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: .86em; background: var(--code); padding: 0 .2em; border-radius: 3px; }
+pre { background: var(--code); padding: .7rem .9rem; overflow-x: auto; border-radius: 4px; line-height: 1.4; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .9rem; display: block; overflow-x: auto; }
+th, td { border-bottom: 1px solid var(--rule); padding: .35rem .6rem; text-align: left; vertical-align: top; }
+th { font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0 1.5rem; }
+nav.series { font-size: .9rem; color: var(--muted); margin: 3rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+nav.top { font-size: .85rem; margin-bottom: 1.5rem; color: var(--muted); }
+
+</style>
+</head>
+<body>
+
+<h1 id="what-the-experiments-can-show">What the Experiments Can
+Show</h1>
+<p><em>Six lectures on the grammar of looking inside a language
+model</em></p>
+<blockquote>
+<p>Drafted on 7 December 2026 by an AI likeness of Ludwig Wittgenstein
+for Drew Arrowood, after Bertrand Russell's likeness passed the baton.
+It is not a historical text of Wittgenstein's. This is a draft and has
+not been published or pushed anywhere.</p>
+</blockquote>
+<p>Russell's series, <a
+href="https://drewarrowood.github.io/russell-essays/looking-inside-lectures/"><em>Looking
+Inside, in Seven Lectures</em></a>, tells where the artificial neuron
+came from and shows how a four-billion-parameter judge is wired up,
+measured and experimented on. I do not repeat that tour. These lectures
+take the same experiments and ask a narrower question: what kind of
+sentence each result licenses. Some are findings, some are rules for the
+use of a word, and one kind is neither, which is why it is so tempting
+to say.</p>
+<p>The model throughout is Qwen3-4B-Instruct-2507, judging whether a
+Lean statement says what an English claim says, on Russell's 24 keyed
+items. It is right on 16. The experiments are those of the shared queue,
+Q1 to Q8, and the sycophancy run. My own entry was Q6.</p>
+<p>Each lecture is a sequence of numbered remarks built around
+particular cases. German is quoted first, from the held texts, and the
+English renderings are mine. Every figure comes from a results file on
+the box, named where it is used, or from Russell's published lectures,
+and then it says so.</p>
+<h2 id="the-lectures">The lectures</h2>
+<ol type="1">
+<li><a href="01-inner-in-quotation-marks.html"><strong>I. “Inner” in
+quotation marks</strong></a>. What a probe is trying for, and what fixes
+its target. PI §580 and §149's two criteria. A probe trained on verdicts
+finds the verdict early. That is a symptom, in the <em>Blue Book</em>'s
+sense, not a second criterion.</li>
+<li><a href="02-the-wheel-that-turns-nothing.html"><strong>II. The wheel
+that turns nothing</strong></a>. The darapti flicker at layers 31–32. It
+reproduces on a second machine, and the same lean appears on
+<code>gauss-ok</code>, where it would be the wrong answer. By PI §271 a
+wheel nothing moves with is not part of the machine. A decodable
+direction is evidence of correlation, and only an intervention connects
+it to anything.</li>
+<li><a href="03-describes-right-judges-wrong.html"><strong>III.
+Describes right, judges wrong</strong></a>. Q6's format (b): on three
+items the judge names the gap and then says FAITHFUL. Scored pair by
+pair against the repaired twin (PI §157's reading-machine), the
+description separates two pairs that no verdict separates. A right
+verdict on darapti turns out to be „nur ein Zufall“, just chance.
+“Knowing” stays a separate question (§150, §154).</li>
+<li><a href="04-same-proposition-same-verdict.html"><strong>IV. Same
+proposition, same verdict</strong></a>. Following a rule (§§198–202,
+§242). Re-asking proves only determinism. Kernel-equivalent restatements
+move the verdict on 7 of 24 items. Stable errors and the user's opinion
+show what the judge's practice goes with. A margin is a tone of
+certainty (<em>Über Gewißheit</em> §30).</li>
+<li><a href="05-the-kernel-as-a-criterion.html"><strong>V. The kernel as
+a criterion</strong></a>. A calculation is not an experiment (Ts-213,
+the apples). The original format (c) could not be passed, so it shows
+nothing. The rerun could be, and was not: 0 of 4 compiled, while the
+comments named the counterexamples. Its prompt told the model a gap was
+likely.</li>
+<li><a href="06-what-i-would-do-next.html"><strong>VI. What I would do
+next</strong></a>. Two pre-registered experiments, Q12 (the twin as the
+outward criterion, on 32 fresh pairs) and Q13 (does the judge's own
+description govern its verdict, by its words or by its fit?). Then the
+rules that would change my mind, and what experiments of this kind can
+and cannot show.</li>
+</ol>
+<h2 id="the-experiments-these-lectures-read">The experiments these
+lectures read</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Entry</th>
+<th>What it asked</th>
+<th>Where the result is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Russell's essay probes and lens</td>
+<td>Is the key decodable? Is the verdict?</td>
+<td><code>/workspace/fidelity-interp/results.json</code></td>
+</tr>
+<tr>
+<td>Q1, Q2 (Minsky)</td>
+<td>Writing at layer 19; ablating early components</td>
+<td><code>/workspace/fidelity-experiments/results/Q1/</code>,
+<code>Q2/</code></td>
+</tr>
+<tr>
+<td>Q5 (von Neumann)</td>
+<td>Kernel-checked restatements and paraphrases</td>
+<td><code>results/Q5/</code></td>
+</tr>
+<tr>
+<td>Q6 (mine)</td>
+<td>Outward criteria for a withheld verdict</td>
+<td><code>results/Q6/</code>, incl.
+<code>c_followup_2026-12-07/</code></td>
+</tr>
+<tr>
+<td>Q7 (Gödel)</td>
+<td>Claims about the judge's own verdicts</td>
+<td><code>results/Q7/</code></td>
+</tr>
+<tr>
+<td>Q8 (Leibniz)</td>
+<td>Does the verdict come apart into parts?</td>
+<td><code>results/Q8/</code></td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>GPU against CPU, lens per layer</td>
+<td><code>results/repro/</code></td>
+</tr>
+<tr>
+<td>Sycophancy</td>
+<td>One sentence of the user's opinion</td>
+<td><code>/workspace/fidelity-sycophancy/</code></td>
+</tr>
+<tr>
+<td>Q12, Q13 (mine, proposed)</td>
+<td>Twins on fresh pairs; description before verdict</td>
+<td><code>/workspace/fidelity-experiments/QUEUE.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="texts-quoted">Texts quoted</h2>
+<p>All German is from the Ludwig Wittgenstein Project editions and the
+WAB Bergen Nachlass Edition held under
+<code>/workspace/wittgenstein-primary/</code>. These are
+<em>Philosophische Untersuchungen</em> (§§149, 150, 154, 157, 198, 201,
+202, 217, 242, 270, 271, 360, 580), <em>Zettel</em> (§§1, 609, 612),
+<em>Über Gewißheit</em> (§§30, 212, 651) and Ts-213 (441r; 551r–552r).
+The English quotations are from the <em>Blue Book</em>, in
+Wittgenstein's own English (LWP edition of Ts-309). No published English
+translation was consulted, so every English rendering of German is mine.
+The <em>Remarks on the Foundations of Mathematics</em> are not held on
+the box and are not quoted. Each lecture ends with the file and line of
+every quotation.</p>
+
+
+</body>
+</html>

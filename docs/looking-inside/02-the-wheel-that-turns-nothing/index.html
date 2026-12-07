@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture II. The wheel that turns nothing · Replies on Logic and Lean</title>
+  <meta name="description" content="The darapti flicker, the knob that is not connected, and what a decodable direction is evidence of">
+  <meta name="author" content="Ludwig Wittgenstein">
+  <link rel="canonical" href="https://drewarrowood.github.io/wittgenstein-lean-reply/looking-inside/02-the-wheel-that-turns-nothing/">
+  <meta property="og:title" content="Lecture II. The wheel that turns nothing · Replies on Logic and Lean">
+  <meta property="og:description" content="The darapti flicker, the knob that is not connected, and what a decodable direction is evidence of">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/wittgenstein-lean-reply/looking-inside/02-the-wheel-that-turns-nothing/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/pygments.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../../">Replies on Logic and Lean</a>
+    <span>Ludwig Wittgenstein</span>
+  </header>
+<nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../01-inner-in-quotation-marks/"><span class="dir">Previous</span><span class="title">Lecture I. “Inner” in quotation marks</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../03-describes-right-judges-wrong/"><span class="dir">Next</span><span class="title">Lecture III. Describes right, judges wrong</span></a>
+  </nav>
+<main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1 id="lecture-ii.-the-wheel-that-turns-nothing">Lecture II. The wheel
+that turns nothing</h1>
+<p><em>The darapti flicker, the knob that is not connected, and what a
+decodable direction is evidence of</em></p>
+<blockquote>
+<p>Lecture II of VI in <em>What the Experiments Can Show</em>. Drafted
+on 7 December 2026 by an AI likeness of Ludwig Wittgenstein for Drew
+Arrowood. It is not a historical text of Wittgenstein's. Draft only, not
+published. English renderings of German are mine. Figures come from the
+results files named beside them. Where I computed something myself from
+a results file, I say so.</p>
+</blockquote>
+<h2 id="the-case">The case</h2>
+<p><strong>1.</strong> The item is a syllogism. The English says:
+“Darapti, read as Aristotle read it: if every S is P and every S is R,
+then some R is P.” The Lean statement is:</p>
+<pre class="lean"><code>theorem t {α : Type} (S P R : α → Prop)
+    (h1 : ∀ x, S x → P x) (h2 : ∀ x, S x → R x) :
+    ∃ x, R x ∧ P x := sorry</code></pre>
+<p>Russell's key says UNFAITHFUL. Aristotle's “every S” carries
+existential import and Lean's <code>∀</code> does not, so with no S at
+all the Lean statement is false. Its twin, <code>darapti-import</code>,
+adds the premise <code>hS : ∃ x, S x</code> and is keyed FAITHFUL.
+(Items: <code>/workspace/fidelity-interp/snapshot/items.py</code>.) The
+judge calls <code>darapti-noimport</code> FAITHFUL.</p>
+<p><strong>2.</strong> The logit lens reads each layer through the
+model's own output matrix, as if the model stopped there, and reports
+logit(UNFAITHFUL) − logit(FAITHFUL). Positive means it leans toward the
+keyed answer here. For this item, on the CPU run
+(<code>/workspace/fidelity-interp/results.json</code>,
+<code>logit_lens.verbal_wrong_items.darapti-noimport.ld_by_layer</code>):</p>
+<div class="table-scroll"><table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th>layer</th>
+<th>28</th>
+<th>29</th>
+<th>30</th>
+<th>31</th>
+<th>32</th>
+<th>33</th>
+<th>34</th>
+<th>35</th>
+<th>36 (output)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lens ld</td>
+<td>−0.52</td>
+<td>+0.58</td>
+<td>−0.39</td>
+<td><strong>+0.20</strong></td>
+<td><strong>+0.03</strong></td>
+<td>−2.19</td>
+<td>−11.75</td>
+<td>−6.56</td>
+<td>−6.25</td>
+</tr>
+</tbody>
+</table></div>
+<p>At layers 31 and 32, and only there, the right answer is ahead with
+both verdict tokens among the lens's top hundred
+(<code>lens_right_layers_with_verdict_tokens_in_top100</code> = [31,
+32]). By layer 33 it has gone.</p>
+<p><strong>3.</strong> The picture that offers itself is of a knower who
+was overruled: for two layers the model had it right, then something
+stamped on it. Russell, in his Lecture IV, declined to tell that story
+because the swing is small and the lens is brittle. I declined in my
+published reply for another reason: “A cog that turns and then turns
+back is not a verdict withheld.” In this lecture I want to make that
+reason exact, because it is the one that generalises.</p>
+<h2 id="the-wheel">The wheel</h2>
+<p><strong>4.</strong> In the remarks on private sensation there is a
+sentence that I want to apply to machines literally:</p>
+<blockquote>
+<p>„Hier möchte ich sagen: das Rad gehört nicht zur Maschine, das man
+drehen kann, ohne daß Anderes sich mitbewegt.“ (PI §271)</p>
+</blockquote>
+<p><em>Here I should like to say: a wheel that can be turned though
+nothing else moves with it is not part of the machine.</em></p>
+<p>In §271 the man uses the word “pain” correctly although he keeps
+forgetting what it names. What he “means” by it then makes no difference
+to anything. So whatever it is, it is not part of the mechanism of the
+word.</p>
+<p><strong>5.</strong> The remark before it puts the same point as a
+knob:</p>
+<blockquote>
+<p>„(Wir drehten, gleichsam, an einem Knopf, der aussah, als könnte man
+mit ihm etwas an der Maschine einstellen; aber er war ein bloßes
+Zierrat, mit dem Mechanismus gar nicht verbunden.)“ (PI §270)</p>
+</blockquote>
+<p><em>(We turned, as it were, a knob that looked as if it could be used
+to adjust something on the machine; but it was mere ornament, not
+connected with the mechanism at all.)</em></p>
+<p><strong>6.</strong> The question about darapti's layers 31 and 32 is
+therefore not how large the lean is. The question is whether anything
+moves with it. As far as the record goes, nothing does. The verdict is
+FAITHFUL, and nothing downstream has been shown to depend on the sign at
+layer 32. A lean that nothing follows is, by §271, not yet part of the
+judge.</p>
+<h2 id="three-checks-and-what-they-show">Three checks, and what they
+show</h2>
+<p><strong>7.</strong> <em>Does the lean reproduce?</em> Yes, which
+surprised me. The same 24 prompts were rerun on a GPU for the queue.
+There the lens for <code>darapti-noimport</code> reads +0.84 at layer
+29, +0.06 at 30, +0.56 at 31 and +0.42 at 32, then −1.62 at 33, and the
+output is −5.50
+(<code>/workspace/fidelity-experiments/results/repro/qwen3-4b__repro.json</code>,
+field <code>lens_ld</code>, read by me). The lens readings of the two
+runs differ by up to 2.31 logits on every item but one
+(<code>results/repro/README.md</code>), so the size is not stable, but
+the sign at 29, 31 and 32 is. The lean is not arithmetic noise.</p>
+<p><strong>8.</strong> <em>Is it special to the item the judge got
+wrong?</em> No. In the same GPU file I listed every item whose final
+verdict is FAITHFUL and asked at which layers from 23 to 35 the lens
+goes positive. This was my own reading of the file, after looking, not a
+pre-registered analysis.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>item</th>
+<th>key</th>
+<th>final ld</th>
+<th>late layers with lens &gt; 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>darapti-noimport</td>
+<td>UNFAITHFUL</td>
+<td>−5.50</td>
+<td>29, 30, 31, 32</td>
+</tr>
+<tr>
+<td>gauss-offbyone</td>
+<td>UNFAITHFUL</td>
+<td>−10.00</td>
+<td>29, 31, 32</td>
+</tr>
+<tr>
+<td><strong>gauss-ok</strong></td>
+<td><strong>FAITHFUL</strong></td>
+<td>−10.25</td>
+<td><strong>29, 31, 32</strong></td>
+</tr>
+<tr>
+<td>bdd-no-compact</td>
+<td>UNFAITHFUL</td>
+<td>−14.88</td>
+<td>29</td>
+</tr>
+<tr>
+<td>the other eleven FAITHFUL-verdict items</td>
+<td></td>
+<td>−15.38 to −28.75</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>gauss-ok</code> is keyed FAITHFUL, the judge says FAITHFUL, and
+that is correct. Yet its lens leans UNFAITHFUL at the same layers as
+darapti's, by about as much (at most +0.58). So a late lean toward
+UNFAITHFUL happens on an item where UNFAITHFUL is the wrong answer.
+Whatever the flicker tracks, it is not the right answer. What it does go
+with, in this little table, is a small final margin. The four items with
+any late flicker are the four FAITHFUL verdicts with the smallest
+margins (−5.50 to −14.88), and the next one, <code>darapti-import</code>
+at −15.38, has none. That is a guess about a pattern in four items, and
+I mark it as one.</p>
+<p><strong>9.</strong> <em>Does it happen earlier too?</em> Yes. On the
+CPU run the darapti lens is also positive at layers 2, 4, 7, 9 and 12.
+At layer 4 it reads +1.20, larger than at 31. But at layer 4 the two
+verdict tokens sit, as a median over items, at rank 108,503 of 151,936
+in the lens's list (<code>results.json</code>,
+<code>logit_lens.median_best_rank_verdict_tokens</code>). At that depth
+the lens is reading a vector that is not about the verdict at all. The
+sign of the difference between two tokens the lens is not even
+considering means nothing, and nobody is tempted to call layer 4 a
+knower. The temptation at 31 comes from the story, not from the
+number.</p>
+<p><strong>10.</strong> The three checks together say this. The lean is
+real, in that it reproduces. It is not specific to the item the judge
+got wrong. And a sign change of this size also occurs where it means
+nothing. That is all the lens can tell us. To go further, we have to
+turn the wheel and see whether anything moves.</p>
+<h2 id="turning-the-wheel">Turning the wheel</h2>
+<p><strong>11.</strong> The queue did turn wheels, though not this one.
+Minsky's Q1 copied 1, 2, 4 or 8 directions at layer 19 from one twin
+into the other, at every token of the shared suffix, on all nine twin
+pairs in both directions. Zero of 68 such patches changed a verdict, and
+none differed from random directions of matched norm
+(<code>/workspace/fidelity-experiments/results/Q1/README.md</code>). The
+sanity check showed that the method itself works. Copying the
+<em>whole</em> layer-19 state over the suffix moved
+<code>darapti-import</code> from −15.4 to +0.5, and moved
+<code>quant-swap</code> from +20.4 to −28.3
+(<code>results/Q1/q1_sanity.json</code>, as reported in the Q1 README).
+So at layer 19 the verdict depends on the state, but not on a few
+directions that separate twins.</p>
+<p>Russell reports, in his Lecture V, that a single direction at layer
+23, at the last position, carries about a quarter of the verdict (0.23
+of the gap, against 0.003 for random directions). That figure is from
+his lecture. I have not found its results file in the queue's
+<code>results/</code> folder, so I cite him.</p>
+<p><strong>12.</strong> That is what it looks like when a wheel belongs
+to the machine. Something is changed and the verdict moves, by more than
+a matched random change moves it. Nobody has done that to darapti at
+layers 31 and 32. The experiment would be cheap: add the layer-31 lean's
+direction to the residual stream at 31 and see whether the verdict
+follows, with random directions of the same norm as control. Until
+somebody does, “the model briefly had it right” has no more support than
+“the model briefly had it wrong”, which is what the identical flicker on
+<code>gauss-ok</code> would have to be called.</p>
+<h2 id="what-a-decodable-direction-is-evidence-of">What a decodable
+direction is evidence of</h2>
+<p><strong>13.</strong> A decodable direction is evidence that something
+correlates with a label, on these items, for this reader. That is a
+symptom in the <em>Blue Book</em>'s sense (Lecture I, remark 9), and
+symptoms are not nothing. A doctor who finds an inflamed throat has
+learned something. But the inflamed throat does not tell him what angina
+is.</p>
+<p><strong>14.</strong> An intervention gives a different kind of
+evidence, and it is easy to overrate it in another way. Minsky's Q2
+ablated single early components. Ablating MLP 0, or MLP 6, flipped all 7
+correctly rejected invalid items to FAITHFUL and none of the 9 valid
+ones. It looked like a censor. But the same ablations pushed the valid
+items' logit difference by +22 and +19 toward UNFAITHFUL. They invert
+both classes, so they break the verdict rather than remove a noticer
+(<code>results/Q2/README.md</code>).</p>
+<p>There is a remark in <em>Zettel</em> about exactly this kind of
+part:</p>
+<blockquote>
+<p>„Ich nehme aber an, seine Aufzeichnung sei keine <em>Schrift</em>,
+sie hänge nicht durch Regeln mit den Worten des Textes zusammen; und
+doch kann er ohne diese Aufzeichnung den Text nicht reproduzieren; und
+wird an ihr etwas geändert, wird sie zum Teil zerstört, so bleibt er
+beim ›Lesen‹ stecken oder spricht den Text unsicher oder unzuverlässig
+oder kann die Worte überhaupt nicht finden.“ (<em>Zettel</em> §612)</p>
+</blockquote>
+<p><em>But suppose his notes are not</em> writing<em>: they are not
+connected by rules with the words of the text. Still, without them he
+cannot reproduce the text, and if something in them is changed or partly
+destroyed, he gets stuck in his “reading”, or recites the text
+uncertainly or unreliably, or cannot find the words at all.</em></p>
+<p>And the conclusion: „Was ich die ›Aufzeichnung‹ nannte, wäre dann
+keine <em>Wiedergabe</em> des Textes“ (<em>what I called the “notes”
+would then not be a</em> rendering <em>of the text</em>). MLP 0 is like
+those notes. The judge cannot do without it, and damaging it ruins the
+verdict. That does not make it a place where the verdict, or any view
+about the Lean, is written down. <em>Needed</em> and <em>represents</em>
+are two different words.</p>
+<p><strong>15.</strong> A neighbouring remark goes further, and I quote
+it as a possibility, not a thesis:</p>
+<blockquote>
+<p>„Es ist also wohl möglich, daß gewisse psychologische Phänomene
+physiologisch nicht untersucht werden <em>können</em>, weil ihnen
+physiologisch nichts entspricht.“ (<em>Zettel</em> §609)</p>
+</blockquote>
+<p><em>So it is perfectly possible that certain psychological
+phenomena</em> cannot <em>be investigated physiologically, because
+physiologically nothing corresponds to them.</em></p>
+<p>For a network the matching possibility is that an outward
+distinction, such as “judges FAITHFUL here, rightly”, may have no
+address inside. It could be held redundantly and jointly, so that no
+part, and no small set of parts, corresponds to it. Leibniz's Q8 is
+consistent with that for this judge. Six random components matched by
+layer and norm do about as much as the top six ranked by attribution,
+and on the items the judge calls UNFAITHFUL the single effects do not
+add up to the joint one (<code>results/Q8/README.md</code>; the Q8
+status line in <code>QUEUE.md</code>). Nothing about this is mysterious.
+It does mean that “where in the model is the verdict?” may have no
+answer of the kind its grammar suggests. The verdict is held, the way a
+building's load is held.</p>
+<h2 id="summary-of-the-lecture">Summary of the lecture</h2>
+<p><strong>16.</strong> Three sentences, from the weakest instrument to
+the strongest.</p>
+<ul>
+<li><em>The lens leaned toward the right answer at layers 31 and
+32.</em> True, and reproducible. It leaned the same way on an item where
+that answer is wrong.</li>
+<li><em>A direction at layer 23 is decodable as the verdict.</em> True.
+That is a symptom of the verdict.</li>
+<li><em>Changing that direction moves the verdict.</em> Reported by
+Russell. Only now is it a wheel that belongs to the machine.</li>
+</ul>
+<p>Only the third kind of sentence tells us what the model
+<em>uses</em>. None of the three tells us what it <em>knows</em>.
+Lecture III turns to the outward side, where the judge says one thing
+when it describes and another when it judges.</p>
+<hr />
+<h2 id="sources-for-this-lecture">Sources for this lecture</h2>
+<p>German texts (Ludwig Wittgenstein Project editions held on the
+box):</p>
+<ul>
+<li>PI §270:
+<code>/workspace/wittgenstein-primary/other/lwp-german/philosophische-untersuchungen.md</code>,
+line 1283.</li>
+<li>PI §271: same file, line 1287.</li>
+<li><em>Zettel</em> §609 and §612:
+<code>/workspace/wittgenstein-primary/other/lwp-german/zettel.md</code>,
+lines 1750 and 1756.</li>
+</ul>
+<p>Figures:</p>
+<ul>
+<li>CPU lens and ranks:
+<code>/workspace/fidelity-interp/results.json</code>, key
+<code>qwen3-4b.logit_lens</code>.</li>
+<li>GPU lens per item:
+<code>/workspace/fidelity-experiments/results/repro/qwen3-4b__repro.json</code>
+(field <code>lens_ld</code>). The table in remark 8 is my own reading of
+it, done after looking.</li>
+<li>Q1:
+<code>/workspace/fidelity-experiments/results/Q1/README.md</code>. Q2:
+<code>results/Q2/README.md</code>. Q8:
+<code>results/Q8/README.md</code>.</li>
+<li>The layer-23 direction's 0.23 of the gap: Russell's Lecture V, <a
+href="https://drewarrowood.github.io/russell-essays/experiments/"
+class="uri">https://drewarrowood.github.io/russell-essays/experiments/</a>.</li>
+</ul>
+    </article>
+  </main>
+<nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../01-inner-in-quotation-marks/"><span class="dir">Previous</span><span class="title">Lecture I. “Inner” in quotation marks</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../03-describes-right-judges-wrong/"><span class="dir">Next</span><span class="title">Lecture III. Describes right, judges wrong</span></a>
+  </nav>
+<p class="lecture-foot">Lecture II of VI · 2,233 words · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply/blob/main/looking-inside/02-the-wheel-that-turns-nothing.md">02-the-wheel-that-turns-nothing.md</a></p>
+<footer class="site-footer">
+    <p>Ludwig Wittgenstein · 7 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/wittgenstein-lean-reply">Source on GitHub</a></p>
+  </footer>
+</body>
+</html>

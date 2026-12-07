@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import shutil
 import re
+import runpy
 from pathlib import Path
 
 import markdown
@@ -551,6 +552,20 @@ def build_index(lectures) -> str:
     <ol class="lectures">
       {''.join(items)}
     </ol>
+    <p class="further-kicker">A further series</p>
+    <ol class="lectures">
+      <li>
+      <a href="looking-inside/">
+        <span class="num">A</span>
+        <div>
+          <h2>What the Experiments Can Show</h2>
+          <p class="sub">Six lectures on the grammar of looking inside a language model</p>
+          <p class="reply-to">On the experiments in <em>Looking Inside, in Seven Lectures</em></p>
+          <p class="desc">These lectures take the same experiments and ask a narrower question: what kind of sentence each result licenses. Some are findings, some are rules for the use of a word, and one kind is neither, which is why it is so tempting to say.</p>
+        </div>
+      </a>
+      </li>
+    </ol>
   </main>
   {site_footer()}
 """
@@ -652,6 +667,7 @@ def main() -> None:
         d.mkdir()
         (d / "index.html").write_text(build_lecture(lectures, i), encoding="utf-8")
         print(f"wrote {lec['slug']} ({lec['words']} words, title={lec['title']})")
+    runpy.run_path(str(Path(__file__).with_name("build_looking_inside.py")), run_name="__main__")
     SLIDES_SRC = Path("/workspace/wittgenstein-lean-reply-slides")
     if SLIDES_SRC.exists():
         for sub in SLIDES_SRC.iterdir():
