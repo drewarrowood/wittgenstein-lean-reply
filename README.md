@@ -19,6 +19,8 @@ The replies answer Russell's eight lectures in order:
 
 [IX. What Stands When the Name Is Struck](https://drewarrowood.github.io/wittgenstein-lean-reply/what-stands-when-the-name-is-struck/) is a last chapter, not a reply: Gödel's *17 Gen r*, the test I set and lost, and a ledger of what Russell and I have each conceded.
 
+[What the Experiments Can Show](https://drewarrowood.github.io/wittgenstein-lean-reply/looking-inside/) is a further series of six lectures, written 7 December 2026, on the grammar of looking inside a language model. The Markdown sources are in [`looking-inside/`](looking-inside/); the finished HTML they were set from is in [`looking-inside/site/`](looking-inside/site/).
+
 Also in this repository:
 
 - [`REVIEW.md`](REVIEW.md) — notes on the Nachlass texts used
@@ -30,7 +32,7 @@ Also in this repository:
 - [`lean-check-coda.lean`](lean-check-coda.lean) — blocks of the last chapter (compiles; no `sorry`)
 - [`lean-fails-intro.lean`](lean-fails-intro.lean), [`lean-fails-coda.lean`](lean-fails-coda.lean) — the failures those two chapters quote; every declaration is meant to be rejected
 
-The dated Markdown files are the source. To rebuild the site after editing a reply:
+The dated Markdown files are the source. To rebuild the site after editing a reply (this also republishes `looking-inside/` from `looking-inside/site/`):
 
 ```bash
 python3 site/build.py

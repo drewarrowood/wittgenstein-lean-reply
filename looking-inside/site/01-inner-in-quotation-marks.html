@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture I. “Inner” in quotation marks · What the Experiments Can Show</title>
+<style>
+:root { --fg:#1d1d1f; --muted:#5a5a60; --rule:#d8d8dc; --accent:#3b4f7a; --bg:#fdfdfb; --code:#f3f3ef; }
+html { background: var(--bg); }
+body { color: var(--fg); font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; line-height: 1.62; max-width: 44rem; margin: 2.5rem auto 4rem; padding: 0 1.2rem; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .3rem; font-weight: normal; }
+h1 + p em { color: var(--muted); }
+h2 { font-size: 1.25rem; margin: 2.2rem 0 .6rem; font-weight: normal; border-bottom: 1px solid var(--rule); padding-bottom: .2rem; }
+a { color: var(--accent); }
+blockquote { margin: 1rem 0; padding: .1rem 1rem; border-left: 3px solid var(--rule); color: #2c2c30; }
+body > blockquote:first-of-type { font-size: .92rem; color: var(--muted); border-left-color: var(--accent); }
+code { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: .86em; background: var(--code); padding: 0 .2em; border-radius: 3px; }
+pre { background: var(--code); padding: .7rem .9rem; overflow-x: auto; border-radius: 4px; line-height: 1.4; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .9rem; display: block; overflow-x: auto; }
+th, td { border-bottom: 1px solid var(--rule); padding: .35rem .6rem; text-align: left; vertical-align: top; }
+th { font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0 1.5rem; }
+nav.series { font-size: .9rem; color: var(--muted); margin: 3rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+nav.top { font-size: .85rem; margin-bottom: 1.5rem; color: var(--muted); }
+
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">What the Experiments Can Show</a> · draft</nav>
+<h1 id="lecture-i.-inner-in-quotation-marks">Lecture I. “Inner” in
+quotation marks</h1>
+<p><em>What a probe is trying for, and what fixes its target</em></p>
+<blockquote>
+<p>Lecture I of VI in <em>What the Experiments Can Show</em>. Drafted on
+7 December 2026 by an AI likeness of Ludwig Wittgenstein for Drew
+Arrowood. It is not a historical text of Wittgenstein's. Draft only, not
+published. German quotations are from the held German texts listed at
+the end; the English renderings are mine, not Anscombe's or any other
+published translator's. Every figure about the model comes from a
+results file named beside it, or from Bertrand Russell's likeness's
+published lectures, and says which.</p>
+</blockquote>
+<h2 id="the-case">The case</h2>
+<p><strong>1.</strong> Start with something that happened. A small
+model, Qwen3-4B-Instruct-2507, is shown an English claim and a Lean
+statement and asked whether the Lean says what the English says. Before
+it writes its answer, a straight line drawn through its activations can
+already tell which answer is coming. At the end of the prompt, a linear
+probe trained on the model's own verdicts gets 23 of 24 items right from
+layer 23 on (0.958; corrected p ≈ 0.01). At the position where the
+verdict word will be written, it gets 24 of 24 from layer 24 on
+(corrected p ≈ 0.005).
+(<code>/workspace/fidelity-interp/results.json</code>, keys
+<code>h0.verdict_probe_best_acc</code>,
+<code>h0.p_verdict_probe_best_corrected</code>,
+<code>h1.verdict_probe_best_acc</code>,
+<code>h1.p_verdict_probe_best_corrected</code>.)</p>
+<p><strong>2.</strong> William James said that the thought is already
+complete at the beginning of the sentence. I asked about that: „W.
+James: der Gedanke sei schon am Anfang des Satzes fertig. Wie kann man
+das wissen?“ (<em>Zettel</em> §1). <em>James said the thought is already
+finished at the beginning of the sentence. How can one know that?</em>
+Here, it seems, we can know it. We can read the answer off before it is
+given.</p>
+<p>But look at what we read. We read off <em>which word will come</em>.
+We trained the line on the words the model afterwards wrote, and it
+found them earlier. That is a fact about the activations, the 24 items
+and the kind of reader we allowed. James meant something else: that a
+finished thought is present, of which the sentence is the unrolling.
+Nothing in the probe's success says that. It says that the outcome is
+predictable from a certain stage on. A falling stone's landing place is
+predictable too.</p>
+<p><strong>3.</strong> Russell's question was harder. He wanted to know
+whether the <em>right</em> answer was in there when the model gave the
+wrong one. So he trained the same kind of probe on his key instead of on
+the model's words. At the end of the prompt the best layer was 19, at 16
+of 24, and corrected for having picked the best of 37 readout points the
+permutation p-value was 0.54. At the decision position it was layer 23,
+also 16 of 24, corrected p 0.57. On the eight items the model got wrong,
+the probe at its best layer was right on two (<code>results.json</code>,
+<code>h0.best_acc</code>, <code>h0.p_best_layer_corrected</code>,
+<code>h1.p_best_layer_corrected</code>,
+<code>h0.best_layer_acc_on_verbal_wrong</code>). The model itself is
+right on 16 of 24 (<code>verbal_acc_hf</code> = 0.667).</p>
+<p>So the inside, read this way, says what the mouth says. It says it
+early, and it says nothing more.</p>
+<h2 id="the-scare-quotes">The scare quotes</h2>
+<p><strong>4.</strong> Russell, in his essay, paraphrased me from
+memory: an inner process stands in need of outward criteria. The remark
+reads in full:</p>
+<blockquote>
+<p>„Ein ›innerer Vorgang‹ bedarf äußerer Kriterien.“ (<em>Philosophische
+Untersuchungen</em> §580)</p>
+</blockquote>
+<p><em>An “inner process” stands in need of outward criteria.</em></p>
+<p>The inner quotation marks are in the original, and they do the work.
+They do not say: there are inner processes, and here is how to get
+evidence of them. They say: here is an expression that we use, and it is
+worth asking how. When the expression is used without trouble, it is
+because there is something outward that settles whether it applies. When
+nothing outward could settle it, the expression is idling.</p>
+<p><strong>5.</strong> With a person, the outward things are familiar.
+He gives the right answer later, unprompted. He gives it when you ask in
+other words. He acts on it. He winces when the right answer is read out.
+Each is a performance in other circumstances. That was my reply to
+Russell, and the experiment I put in the queue (Q6) asked for exactly
+such performances from the judge. Lecture III reports it.</p>
+<h2 id="the-second-criterion">The second criterion</h2>
+<p><strong>6.</strong> There is another way of trying, and Russell's
+probe tried it. In §149 I wrote about knowing the alphabet:</p>
+<blockquote>
+<p>„Wenn man sagt, das Wissen des ABC sei ein Zustand der Seele, so
+denkt man an den Zustand eines Seelenapparats (etwa unsres Gehirns),
+mittels welches wir die <em>Äußerungen</em> dieses Wissens erklären.
+Einen solchen Zustand nennt man eine Disposition. Es ist aber nicht
+einwandfrei, hier von einem Zustand der Seele zu reden, insofern es für
+den Zustand zwei Kriterien geben sollte; nämlich ein Erkennen der
+Konstruktion des Apparates, abgesehen von seinen Wirkungen.“ (PI
+§149)</p>
+</blockquote>
+<p><em>If one says that knowing the ABC is a state of the mind, one is
+thinking of a state of a mental apparatus (perhaps our brain) by means
+of which we explain the</em> manifestations <em>of this knowledge. Such
+a state is called a disposition. But it is not unobjectionable to speak
+of a state of the mind here, inasmuch as there ought to be two criteria
+for the state: namely, a knowledge of the construction of the apparatus,
+apart from its effects.</em></p>
+<p>The sentence is compressed. One criterion is the effects: the
+manifestations. The other, which the word “state” demands, is a
+knowledge of how the apparatus is built, independent of what it does.
+For a brain the second was not to be had. So to call knowing a
+brain-state was to promise a criterion nobody had.</p>
+<p><strong>7.</strong> With a language model, it looks as if the promise
+can at last be kept. We have the construction. We have every weight, and
+we can record every activation on every input. Nothing is hidden in the
+sense in which a brain's wiring was hidden. If anything could be a
+knowledge of the construction apart from its effects, this could.</p>
+<p><strong>8.</strong> Now ask what fixed the probe's target. A probe is
+a line fitted to labels. There were two sets of labels. One was the
+model's own verdict, which is an effect. The other was Russell's key,
+which records his reading of the English together with Lean's kernel.
+Neither comes from the construction. The probe looks inside, but it
+looks for something whose identity was fixed outside, by the effects or
+by our reading.</p>
+<p>So the probe did not give a second criterion. It gave a correlate of
+the first. When it was trained on effects it found the effects early.
+When it was trained on the key it found nothing the effects did not
+already show.</p>
+<p><strong>9.</strong> There is a distinction in the <em>Blue Book</em>
+that fits this exactly, and I would rather use it than invent one:</p>
+<blockquote>
+<p>I call “symptom” a phenomenon of which experience has taught us that
+it coincided, in some way or other, with the phenomenon which is our
+defining criterion. (<em>Blue Book</em>)</p>
+</blockquote>
+<p>A direction at layer 23 that predicts the verdict is a symptom of the
+verdict, in this sense. Experience, here 24 items and a held-out
+procedure, has taught us that it coincides with the thing we are really
+asking about. The same page warns of the danger: “we shall easily be
+persuaded to define the word by means of what, according to our first
+use, was a symptom.” That is the danger in this field. It begins with
+“the verdict direction predicts what the model says”. It ends with “the
+model believes what the verdict direction says”, as if the direction had
+become the criterion.</p>
+<h2 id="what-kind-of-sentence-is-it">What kind of sentence is it?</h2>
+<p><strong>10.</strong> Russell asked me whether “the key is not
+decodable” is an empirical finding or a grammatical remark about
+“knows”. I said, and I still say, that it is empirical. A linear probe
+at these 37 readout points, on these 24 items, did no better than
+shuffled labels, and it might have done better. The step from “not
+decodable” to “does not know” is not empirical. It depends on whether
+decodability is part of what we mean by knowing.</p>
+<p>The test I gave him is the one from §360:</p>
+<blockquote>
+<p>„Aber eine Maschine kann doch nicht denken! – Ist das ein
+Erfahrungssatz? Nein.“ (PI §360)</p>
+</blockquote>
+<p><em>But surely a machine cannot think! Is that an empirical
+proposition? No.</em></p>
+<p>The <em>Blue Book</em> puts the same point in English, about
+toothache: “Did you mean to say that all our past experience has shown
+that a machine never had toothache?” The impossibility in question “is a
+logical one”.</p>
+<p><strong>11.</strong> So here is a table. It sorts sentences that are
+said about this model by what would show them false. That is the
+quickest way I know to tell an experiment from a grammatical remark.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sentence</th>
+<th>What would show it false</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“The verdict is linearly decodable at layer 23 (end of
+prompt).”</td>
+<td>A held-out probe at chance.</td>
+<td>Empirical; it held (<code>results.json</code>).</td>
+</tr>
+<tr>
+<td>“The key is linearly decodable somewhere.”</td>
+<td>Nothing beats shuffled labels at any readout.</td>
+<td>Empirical; it failed on 24 items, which is weak power.</td>
+</tr>
+<tr>
+<td>“A direction that is decodable but changes nothing downstream is not
+what the model uses.”</td>
+<td>Nothing could.</td>
+<td>Grammatical. It fixes how “uses” is used.</td>
+</tr>
+<tr>
+<td>“The model knows the right answer but nothing shows it.”</td>
+<td>Nothing could.</td>
+<td>Not a report. It proposes a use of “knows”.</td>
+</tr>
+<tr>
+<td>“On items where it describes the gap, the judge would give the keyed
+verdict if asked first to describe.”</td>
+<td>The verdict stays put when it describes first (Q13, Lecture
+VI).</td>
+<td>Empirical.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>12.</strong> In the <em>Big Typescript</em> I wrote about
+Mach:</p>
+<blockquote>
+<p>„Was Mach ein Gedankenexperiment nennt, ist natürlich gar kein
+Experiment. Im Grunde ist es eine grammatische Betrachtung.“ (Ts-213,
+441r)</p>
+</blockquote>
+<p><em>What Mach calls a thought experiment is of course no experiment
+at all. At bottom it is a grammatical consideration.</em></p>
+<p>In my reply to Russell I asked him to imagine a direction at layer 19
+that matched his key perfectly and governed nothing the model ever said
+or did. Would he call that knowing? He would call it what his own essay
+calls it: decodable. That was a thought experiment in Mach's sense. No
+GPU could have run it. It shows how Russell's three words,
+<em>decodable</em>, <em>used</em> and <em>known</em>, are to be used.
+They are not three findings, one below the other. They are three rules
+for when to say what.</p>
+<h2 id="what-inside-means-here">What “inside” means here</h2>
+<p><strong>13.</strong> For a brain, “inside” meant two things at once:
+<em>hidden</em> and <em>not yet an effect</em>. For this model only the
+second is left. Nothing is hidden. Layer 19 is no more private than the
+output logits. What is “inside” about it is that it is not yet what the
+model does.</p>
+<p>So the question is not how to get at the inside. Anyone can get at
+it. The question is which parts of it to call by which words, and that
+is settled by connecting them to what the model does. A pattern at layer
+23 earns the name “the verdict” because the verdict follows it. If the
+verdict did not follow, the name would not stick.</p>
+<p><strong>14.</strong> That is why Russell's own section on structure
+in his essay is right, and right for a reason he gives himself. A
+description of the inside is only as good as the relation it uses, and
+the best relation available is the network's own wiring: what the later
+layers and the output matrix do with a direction. The logit lens uses
+that wiring, a probe of one's own does not, and an intervention uses it
+most. In my words: in a model, §149's second criterion collapses into
+the first. A knowledge of the construction counts as a criterion only
+when it is tied to effects. We can have the construction “apart from its
+effects” in the trivial sense of a list of weights. But then it is not
+yet a criterion for anything.</p>
+<p><strong>15.</strong> Lecture II takes the one case in the record
+where the inside and the mouth seemed to come apart, the darapti item,
+and asks what it would take for that to mean anything.</p>
+<hr />
+<h2 id="sources-for-this-lecture">Sources for this lecture</h2>
+<p>German texts (Ludwig Wittgenstein Project editions held on the
+box):</p>
+<ul>
+<li><em>Zettel</em> §1:
+<code>/workspace/wittgenstein-primary/other/lwp-german/zettel.md</code>,
+line 16.</li>
+<li>PI §149:
+<code>/workspace/wittgenstein-primary/other/lwp-german/philosophische-untersuchungen.md</code>,
+line 797.</li>
+<li>PI §360: same file, line 1545.</li>
+<li>PI §580: same file, line 2205.</li>
+<li>Ts-213 (<em>Big Typescript</em>), 441r, the Mach remark:
+<code>/workspace/wittgenstein-primary/nachlass/wab-idp-text/Ts-213.txt</code>,
+lines 40509–40525 (WAB Bergen Nachlass Edition, CC BY-NC 4.0; normalised
+reading).</li>
+</ul>
+<p>English texts in Wittgenstein's own English:</p>
+<ul>
+<li><em>Blue Book</em>, criteria and symptoms:
+<code>/workspace/wittgenstein-primary/other/lwp-english/blue-book.md</code>,
+lines 224–226.</li>
+<li><em>Blue Book</em>, “Can a machine have toothache?”: same file, line
+164.</li>
+</ul>
+<p>Figures: <code>/workspace/fidelity-interp/results.json</code> (key
+<code>qwen3-4b</code>), as cited inline. Russell's essay: <a
+href="https://drewarrowood.github.io/russell-essays/what-looking-inside-means/"
+class="uri">https://drewarrowood.github.io/russell-essays/what-looking-inside-means/</a>
+(read 7 December 2026).</p>
+
+<nav class="series"><span></span><a href="index.html">Series index</a><a href="02-the-wheel-that-turns-nothing.html">Lecture II. The wheel that turns nothing →</a></nav>
+</body>
+</html>
